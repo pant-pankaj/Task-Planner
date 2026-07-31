@@ -1,0 +1,8 @@
+<api type="debug" assembly-name="Nalu.Maui.Layouts" mvid="83d358c50b394ddc9943877947263f68">
+  <java-to-managed>
+    <entry java-name="crc646c15a5cc8491a09d/ClippableContentViewGroup" managed-name="Nalu.ClippableContentViewGroup, Nalu.Maui.Layouts" managed-type-token-id="33554438" />
+  </java-to-managed>
+  <managed-to-java>
+    <entry java-name="crc646c15a5cc8491a09d/ClippableContentViewGroup" managed-name="Nalu.ClippableContentViewGroup, Nalu.Maui.Layouts" managed-type-token-id="33554438" />
+  </managed-to-java>
+</api>

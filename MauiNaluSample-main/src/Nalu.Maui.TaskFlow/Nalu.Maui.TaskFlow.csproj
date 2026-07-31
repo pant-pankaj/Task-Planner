@@ -1,0 +1,89 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFrameworks>net10.0-android;net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
+        <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
+        <MauiXamlInflator Condition="$(TargetFramework.StartsWith('net10.0'))">SourceGen</MauiXamlInflator>
+        <RootNamespace>TimeTracker</RootNamespace>
+        <SingleProject>true</SingleProject>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <UseMaui>true</UseMaui>
+		<MSBuildTaskHost>false</MSBuildTaskHost>
+        <ApplicationTitle>Time Tracker</ApplicationTitle>
+        <ApplicationId>com.timetrackerdanilla.app</ApplicationId>
+        <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+        <ApplicationVersion>1</ApplicationVersion>
+
+        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
+        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+        <TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+        <WindowsPackageType Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">None</WindowsPackageType>
+    </PropertyGroup>
+<PropertyGroup Condition="$([MSBuild]::IsOSPlatform('windows'))">
+    <TargetFrameworks>$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
+</PropertyGroup>
+
+<!-- Executable type condition to prevent 'Main method not found' -->
+<PropertyGroup Condition="$(TargetFramework.Contains('-windows'))">
+    <OutputType>WinExe</OutputType>
+</PropertyGroup>
+
+<PropertyGroup Condition="!$(TargetFramework.Contains('-windows'))">
+    <OutputType>Exe</OutputType>
+</PropertyGroup>
+    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net10.0-android|AnyCPU'">
+      <AndroidPackageFormat>apk</AndroidPackageFormat>
+      <AndroidUseAapt2>True</AndroidUseAapt2>
+      <AndroidCreatePackagePerAbi>False</AndroidCreatePackagePerAbi>
+      <AndroidKeyStore>False</AndroidKeyStore>
+      <AndroidLinkTool>r8</AndroidLinkTool>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net10.0-android|AnyCPU'">
+      <AndroidUseAapt2>True</AndroidUseAapt2>
+      <AndroidCreatePackagePerAbi>False</AndroidCreatePackagePerAbi>
+      <AndroidPackageFormat>apk</AndroidPackageFormat>
+      <AndroidKeyStore>False</AndroidKeyStore>
+    </PropertyGroup>
+
+    <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+        <AndroidEnvironment Include="Platforms\Android\Environment.txt" />
+    </ItemGroup>
+    
+    <ItemGroup>
+        <MauiIcon Include="Resources\AppIcon\timetrackericon.png" Color="#3e30be" />
+        <!--<MauiIcon Include="Resources\AppIcon\timetrackericon.png" />-->
+        <MauiSplashScreen Include="Resources\Splash\timetrackersplash.png" Color="#3026ac" BaseSize="128,128" />
+        <!--<MauiSplashScreen Include="Resources\Splash\timetrackersplash.png" />-->
+        <MauiImage Include="Resources\Images\*" />
+        <MauiFont Include="Resources\Fonts\*" />
+        <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+    </ItemGroup>
+    
+    <ItemGroup>
+      <AndroidResource Remove="Platforms\Android\Resources\values\strings.xml" />
+    </ItemGroup>
+    
+    <ItemGroup>
+      <None Remove="Resources\AppIcon\timetrackericon.png" />
+      <None Remove="Resources\Splash\timetrackersplash.png" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+        <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.60" />
+        <!--<PackageReference Include="sqlite-net-pcl" Version="1.9.172" />-->
+		<PackageReference Include="SourceGear.sqlite3" Version="3.50.4.5" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Nalu.Maui" Version="10.7.5" />
+        <PackageReference Include="Nalu.Maui.VirtualScroll" Version="10.7.5" />
+        <PackageReference Include="sqlite-net-e" Version="1.11.0" />
+        <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.3" />
+        <PackageReference Include="SQLitePCLRaw.config.e_sqlite3" Version="3.0.3" />
+    </ItemGroup>
+</Project>

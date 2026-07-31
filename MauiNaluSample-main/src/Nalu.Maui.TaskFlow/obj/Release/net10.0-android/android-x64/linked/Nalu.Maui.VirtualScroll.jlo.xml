@@ -1,0 +1,140 @@
+<api>
+  <jcw-types>
+    <type name="AnimatorIsRunningListener" package="crc64d03425a244440d8e" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="java.lang.Object" partial_assembly_qualified_name="Nalu.AnimatorIsRunningListener, Nalu.Maui.VirtualScroll">
+      <implemented_interfaces>
+        <interface name="androidx.recyclerview.widget.RecyclerView.ItemAnimator.ItemAnimatorFinishedListener" />
+      </implemented_interfaces>
+      <constructors>
+        <constructor name="AnimatorIsRunningListener" method="n_.ctor:()V:" jni_signature="()V" managed_parameters="" retval="void" is_dynamically_registered="True" />
+      </constructors>
+      <methods>
+        <method name="onAnimationsFinished" method="n_onAnimationsFinished:()V:GetOnAnimationsFinishedHandler:AndroidX.RecyclerView.Widget.RecyclerView+ItemAnimator+IItemAnimatorFinishedListenerInvoker, Xamarin.AndroidX.RecyclerView" jni_signature="()V" retval="void" />
+      </methods>
+    </type>
+    <type name="EmptyVirtualScrollRecyclerViewAdapter" package="crc64d03425a244440d8e" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="androidx.recyclerview.widget.RecyclerView.Adapter" partial_assembly_qualified_name="Nalu.EmptyVirtualScrollRecyclerViewAdapter, Nalu.Maui.VirtualScroll">
+      <constructors>
+        <constructor name="EmptyVirtualScrollRecyclerViewAdapter" method="n_.ctor:()V:" jni_signature="()V" managed_parameters="" retval="void" is_dynamically_registered="True" />
+      </constructors>
+      <methods>
+        <method name="onBindViewHolder" method="n_onBindViewHolder:(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V:GetOnBindViewHolder_Landroidx_recyclerview_widget_RecyclerView_ViewHolder_IHandler" jni_signature="(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V" params="androidx.recyclerview.widget.RecyclerView.ViewHolder p0, int p1" retval="void" super_call="p0, p1" activate_call="p0, p1" />
+        <method name="onCreateViewHolder" method="n_onCreateViewHolder:(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;:GetOnCreateViewHolder_Landroid_view_ViewGroup_IHandler" jni_signature="(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;" params="android.view.ViewGroup p0, int p1" retval="androidx.recyclerview.widget.RecyclerView.ViewHolder" super_call="p0, p1" activate_call="p0, p1" />
+        <method name="getItemCount" method="n_getItemCount:()I:GetGetItemCountHandler" jni_signature="()I" retval="int" />
+      </methods>
+    </type>
+    <type name="VirtualScrollHandler_SwipeRefreshListener" package="crc64d03425a244440d8e" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="java.lang.Object" partial_assembly_qualified_name="Nalu.VirtualScrollHandler+SwipeRefreshListener, Nalu.Maui.VirtualScroll">
+      <implemented_interfaces>
+        <interface name="androidx.swiperefreshlayout.widget.SwipeRefreshLayout.OnRefreshListener" />
+      </implemented_interfaces>
+      <constructors>
+        <constructor name="VirtualScrollHandler_SwipeRefreshListener" method="n_.ctor:()V:" jni_signature="()V" managed_parameters="" retval="void" is_dynamically_registered="True" />
+      </constructors>
+      <methods>
+        <method name="onRefresh" method="n_onRefresh:()V:GetOnRefreshHandler:AndroidX.SwipeRefreshLayout.Widget.SwipeRefreshLayout+IOnRefreshListenerInvoker, Xamarin.AndroidX.SwipeRefreshLayout" jni_signature="()V" retval="void" />
+      </methods>
+    </type>
+    <type name="VirtualScrollRecyclerView" package="crc64d03425a244440d8e" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="androidx.recyclerview.widget.RecyclerView" partial_assembly_qualified_name="Nalu.VirtualScrollRecyclerView, Nalu.Maui.VirtualScroll">
+      <implemented_interfaces>
+        <interface name="androidx.core.view.OnApplyWindowInsetsListener" />
+      </implemented_interfaces>
+      <constructors>
+        <constructor name="VirtualScrollRecyclerView" method="n_.ctor:(Landroid/content/Context;)V:" jni_signature="(Landroid/content/Context;)V" managed_parameters="Android.Content.Context, Mono.Android" params="android.content.Context p0" retval="void" is_dynamically_registered="True" super_call="p0" activate_call="p0" />
+        <constructor name="VirtualScrollRecyclerView" method="n_.ctor:(Landroid/content/Context;Landroid/util/AttributeSet;)V:" jni_signature="(Landroid/content/Context;Landroid/util/AttributeSet;)V" managed_parameters="Android.Content.Context, Mono.Android:Android.Util.IAttributeSet, Mono.Android" params="android.content.Context p0, android.util.AttributeSet p1" retval="void" is_dynamically_registered="True" super_call="p0, p1" activate_call="p0, p1" />
+        <constructor name="VirtualScrollRecyclerView" method="n_.ctor:(Landroid/content/Context;Landroid/util/AttributeSet;I)V:" jni_signature="(Landroid/content/Context;Landroid/util/AttributeSet;I)V" managed_parameters="Android.Content.Context, Mono.Android:Android.Util.IAttributeSet, Mono.Android:System.Int32, System.Private.CoreLib" params="android.content.Context p0, android.util.AttributeSet p1, int p2" retval="void" is_dynamically_registered="True" super_call="p0, p1, p2" activate_call="p0, p1, p2" />
+      </constructors>
+      <methods>
+        <method name="onLayout" method="n_onLayout:(ZIIII)V:GetOnLayout_ZIIIIHandler" jni_signature="(ZIIII)V" params="boolean p0, int p1, int p2, int p3, int p4" retval="void" super_call="p0, p1, p2, p3, p4" activate_call="p0, p1, p2, p3, p4" />
+        <method name="onApplyWindowInsets" method="n_onApplyWindowInsets:(Landroid/view/View;Landroidx/core/view/WindowInsetsCompat;)Landroidx/core/view/WindowInsetsCompat;:GetOnApplyWindowInsets_Landroid_view_View_Landroidx_core_view_WindowInsetsCompat_Handler:AndroidX.Core.View.IOnApplyWindowInsetsListenerInvoker, Xamarin.AndroidX.Core" jni_signature="(Landroid/view/View;Landroidx/core/view/WindowInsetsCompat;)Landroidx/core/view/WindowInsetsCompat;" params="android.view.View p0, androidx.core.view.WindowInsetsCompat p1" retval="androidx.core.view.WindowInsetsCompat" super_call="p0, p1" activate_call="p0, p1" />
+      </methods>
+    </type>
+    <type name="VirtualScrollRecyclerViewAdapter" package="crc64d03425a244440d8e" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="androidx.recyclerview.widget.RecyclerView.Adapter" partial_assembly_qualified_name="Nalu.VirtualScrollRecyclerViewAdapter, Nalu.Maui.VirtualScroll">
+      <constructors>
+        <constructor name="VirtualScrollRecyclerViewAdapter" method="n_.ctor:()V:" jni_signature="()V" managed_parameters="" retval="void" is_dynamically_registered="True" />
+      </constructors>
+      <methods>
+        <method name="getItemId" method="n_getItemId:(I)J:GetGetItemId_IHandler" jni_signature="(I)J" params="int p0" retval="long" super_call="p0" activate_call="p0" />
+        <method name="getItemViewType" method="n_getItemViewType:(I)I:GetGetItemViewType_IHandler" jni_signature="(I)I" params="int p0" retval="int" super_call="p0" activate_call="p0" />
+        <method name="onBindViewHolder" method="n_onBindViewHolder:(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V:GetOnBindViewHolder_Landroidx_recyclerview_widget_RecyclerView_ViewHolder_IHandler" jni_signature="(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V" params="androidx.recyclerview.widget.RecyclerView.ViewHolder p0, int p1" retval="void" super_call="p0, p1" activate_call="p0, p1" />
+        <method name="onCreateViewHolder" method="n_onCreateViewHolder:(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;:GetOnCreateViewHolder_Landroid_view_ViewGroup_IHandler" jni_signature="(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;" params="android.view.ViewGroup p0, int p1" retval="androidx.recyclerview.widget.RecyclerView.ViewHolder" super_call="p0, p1" activate_call="p0, p1" />
+        <method name="getItemCount" method="n_getItemCount:()I:GetGetItemCountHandler" jni_signature="()I" retval="int" />
+      </methods>
+    </type>
+    <type name="VirtualScrollRecyclerViewLinearSmoothScroller" package="crc64d03425a244440d8e" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="androidx.recyclerview.widget.LinearSmoothScroller" partial_assembly_qualified_name="Nalu.VirtualScrollRecyclerViewLinearSmoothScroller, Nalu.Maui.VirtualScroll">
+      <constructors>
+        <constructor name="VirtualScrollRecyclerViewLinearSmoothScroller" method="n_.ctor:(Landroid/content/Context;)V:" jni_signature="(Landroid/content/Context;)V" managed_parameters="Android.Content.Context, Mono.Android" params="android.content.Context p0" retval="void" is_dynamically_registered="True" super_call="p0" activate_call="p0" />
+      </constructors>
+      <methods>
+        <method name="getVerticalSnapPreference" method="n_getVerticalSnapPreference:()I:GetGetVerticalSnapPreferenceHandler" jni_signature="()I" retval="int" />
+        <method name="getHorizontalSnapPreference" method="n_getHorizontalSnapPreference:()I:GetGetHorizontalSnapPreferenceHandler" jni_signature="()I" retval="int" />
+      </methods>
+    </type>
+    <type name="VirtualScrollRecyclerViewScrollHelper" package="crc64d03425a244440d8e" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="androidx.recyclerview.widget.RecyclerView.OnScrollListener" partial_assembly_qualified_name="Nalu.VirtualScrollRecyclerViewScrollHelper, Nalu.Maui.VirtualScroll">
+      <constructors>
+        <constructor name="VirtualScrollRecyclerViewScrollHelper" method="n_.ctor:()V:" jni_signature="()V" managed_parameters="" retval="void" is_dynamically_registered="True" />
+        <constructor name="VirtualScrollRecyclerViewScrollHelper" method="n_.ctor:(Landroidx/recyclerview/widget/RecyclerView;)V:" jni_signature="(Landroidx/recyclerview/widget/RecyclerView;)V" managed_parameters="AndroidX.RecyclerView.Widget.RecyclerView, Xamarin.AndroidX.RecyclerView" params="androidx.recyclerview.widget.RecyclerView p0" retval="void" is_dynamically_registered="True" super_call="" activate_call="p0" />
+      </constructors>
+      <methods>
+        <method name="onScrolled" method="n_onScrolled:(Landroidx/recyclerview/widget/RecyclerView;II)V:GetOnScrolled_Landroidx_recyclerview_widget_RecyclerView_IIHandler" jni_signature="(Landroidx/recyclerview/widget/RecyclerView;II)V" params="androidx.recyclerview.widget.RecyclerView p0, int p1, int p2" retval="void" super_call="p0, p1, p2" activate_call="p0, p1, p2" />
+      </methods>
+    </type>
+    <type name="VirtualScrollRecyclerViewScrollListener" package="crc64d03425a244440d8e" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="androidx.recyclerview.widget.RecyclerView.OnScrollListener" partial_assembly_qualified_name="Nalu.VirtualScrollRecyclerViewScrollListener, Nalu.Maui.VirtualScroll">
+      <constructors>
+        <constructor name="VirtualScrollRecyclerViewScrollListener" method="n_.ctor:()V:" jni_signature="()V" managed_parameters="" retval="void" is_dynamically_registered="True" />
+      </constructors>
+      <methods>
+        <method name="onScrolled" method="n_onScrolled:(Landroidx/recyclerview/widget/RecyclerView;II)V:GetOnScrolled_Landroidx_recyclerview_widget_RecyclerView_IIHandler" jni_signature="(Landroidx/recyclerview/widget/RecyclerView;II)V" params="androidx.recyclerview.widget.RecyclerView p0, int p1, int p2" retval="void" super_call="p0, p1, p2" activate_call="p0, p1, p2" />
+      </methods>
+    </type>
+    <type name="VirtualScrollRecyclerViewScrollStateListener" package="crc64d03425a244440d8e" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="androidx.recyclerview.widget.RecyclerView.OnScrollListener" partial_assembly_qualified_name="Nalu.VirtualScrollRecyclerViewScrollStateListener, Nalu.Maui.VirtualScroll">
+      <constructors>
+        <constructor name="VirtualScrollRecyclerViewScrollStateListener" method="n_.ctor:()V:" jni_signature="()V" managed_parameters="" retval="void" is_dynamically_registered="True" />
+      </constructors>
+      <methods>
+        <method name="onScrollStateChanged" method="n_onScrollStateChanged:(Landroidx/recyclerview/widget/RecyclerView;I)V:GetOnScrollStateChanged_Landroidx_recyclerview_widget_RecyclerView_IHandler" jni_signature="(Landroidx/recyclerview/widget/RecyclerView;I)V" params="androidx.recyclerview.widget.RecyclerView p0, int p1" retval="void" super_call="p0, p1" activate_call="p0, p1" />
+      </methods>
+    </type>
+    <type name="VirtualScrollTouchHelperCallback" package="crc64d03425a244440d8e" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="androidx.recyclerview.widget.ItemTouchHelper.Callback" partial_assembly_qualified_name="Nalu.VirtualScrollTouchHelperCallback, Nalu.Maui.VirtualScroll">
+      <constructors>
+        <constructor name="VirtualScrollTouchHelperCallback" method="n_.ctor:()V:" jni_signature="()V" managed_parameters="" retval="void" is_dynamically_registered="True" />
+      </constructors>
+      <methods>
+        <method name="isLongPressDragEnabled" method="n_isLongPressDragEnabled:()Z:GetIsLongPressDragEnabledHandler" jni_signature="()Z" retval="boolean" />
+        <method name="canDropOver" method="n_canDropOver:(Landroidx/recyclerview/widget/RecyclerView;Landroidx/recyclerview/widget/RecyclerView$ViewHolder;Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)Z:GetCanDropOver_Landroidx_recyclerview_widget_RecyclerView_Landroidx_recyclerview_widget_RecyclerView_ViewHolder_Landroidx_recyclerview_widget_RecyclerView_ViewHolder_Handler" jni_signature="(Landroidx/recyclerview/widget/RecyclerView;Landroidx/recyclerview/widget/RecyclerView$ViewHolder;Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)Z" params="androidx.recyclerview.widget.RecyclerView p0, androidx.recyclerview.widget.RecyclerView.ViewHolder p1, androidx.recyclerview.widget.RecyclerView.ViewHolder p2" retval="boolean" super_call="p0, p1, p2" activate_call="p0, p1, p2" />
+        <method name="getMovementFlags" method="n_getMovementFlags:(Landroidx/recyclerview/widget/RecyclerView;Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)I:GetGetMovementFlags_Landroidx_recyclerview_widget_RecyclerView_Landroidx_recyclerview_widget_RecyclerView_ViewHolder_Handler" jni_signature="(Landroidx/recyclerview/widget/RecyclerView;Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)I" params="androidx.recyclerview.widget.RecyclerView p0, androidx.recyclerview.widget.RecyclerView.ViewHolder p1" retval="int" super_call="p0, p1" activate_call="p0, p1" />
+        <method name="onMove" method="n_onMove:(Landroidx/recyclerview/widget/RecyclerView;Landroidx/recyclerview/widget/RecyclerView$ViewHolder;Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)Z:GetOnMove_Landroidx_recyclerview_widget_RecyclerView_Landroidx_recyclerview_widget_RecyclerView_ViewHolder_Landroidx_recyclerview_widget_RecyclerView_ViewHolder_Handler" jni_signature="(Landroidx/recyclerview/widget/RecyclerView;Landroidx/recyclerview/widget/RecyclerView$ViewHolder;Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)Z" params="androidx.recyclerview.widget.RecyclerView p0, androidx.recyclerview.widget.RecyclerView.ViewHolder p1, androidx.recyclerview.widget.RecyclerView.ViewHolder p2" retval="boolean" super_call="p0, p1, p2" activate_call="p0, p1, p2" />
+        <method name="onSwiped" method="n_onSwiped:(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V:GetOnSwiped_Landroidx_recyclerview_widget_RecyclerView_ViewHolder_IHandler" jni_signature="(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V" params="androidx.recyclerview.widget.RecyclerView.ViewHolder p0, int p1" retval="void" super_call="p0, p1" activate_call="p0, p1" />
+        <method name="clearView" method="n_clearView:(Landroidx/recyclerview/widget/RecyclerView;Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)V:GetClearView_Landroidx_recyclerview_widget_RecyclerView_Landroidx_recyclerview_widget_RecyclerView_ViewHolder_Handler" jni_signature="(Landroidx/recyclerview/widget/RecyclerView;Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)V" params="androidx.recyclerview.widget.RecyclerView p0, androidx.recyclerview.widget.RecyclerView.ViewHolder p1" retval="void" super_call="p0, p1" activate_call="p0, p1" />
+      </methods>
+    </type>
+    <type name="VirtualScrollViewHolder" package="crc64d03425a244440d8e" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="androidx.recyclerview.widget.RecyclerView.ViewHolder" partial_assembly_qualified_name="Nalu.VirtualScrollViewHolder, Nalu.Maui.VirtualScroll">
+      <constructors>
+        <constructor name="VirtualScrollViewHolder" method="n_.ctor:(Landroid/view/View;)V:" jni_signature="(Landroid/view/View;)V" managed_parameters="Android.Views.View, Mono.Android" params="android.view.View p0" retval="void" is_dynamically_registered="True" super_call="p0" activate_call="p0" />
+      </constructors>
+    </type>
+    <type name="VirtualScrollViewWrapper" package="crc64d03425a244440d8e" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="android.widget.FrameLayout" partial_assembly_qualified_name="Nalu.VirtualScrollViewWrapper, Nalu.Maui.VirtualScroll">
+      <constructors>
+        <constructor name="VirtualScrollViewWrapper" method="n_.ctor:(Landroid/content/Context;Landroid/util/AttributeSet;II)V:" jni_signature="(Landroid/content/Context;Landroid/util/AttributeSet;II)V" managed_parameters="Android.Content.Context, Mono.Android:Android.Util.IAttributeSet, Mono.Android:System.Int32, System.Private.CoreLib:System.Int32, System.Private.CoreLib" params="android.content.Context p0, android.util.AttributeSet p1, int p2, int p3" retval="void" is_dynamically_registered="True" super_call="p0, p1, p2, p3" activate_call="p0, p1, p2, p3" />
+        <constructor name="VirtualScrollViewWrapper" method="n_.ctor:(Landroid/content/Context;Landroid/util/AttributeSet;I)V:" jni_signature="(Landroid/content/Context;Landroid/util/AttributeSet;I)V" managed_parameters="Android.Content.Context, Mono.Android:Android.Util.IAttributeSet, Mono.Android:System.Int32, System.Private.CoreLib" params="android.content.Context p0, android.util.AttributeSet p1, int p2" retval="void" is_dynamically_registered="True" super_call="p0, p1, p2" activate_call="p0, p1, p2" />
+        <constructor name="VirtualScrollViewWrapper" method="n_.ctor:(Landroid/content/Context;Landroid/util/AttributeSet;)V:" jni_signature="(Landroid/content/Context;Landroid/util/AttributeSet;)V" managed_parameters="Android.Content.Context, Mono.Android:Android.Util.IAttributeSet, Mono.Android" params="android.content.Context p0, android.util.AttributeSet p1" retval="void" is_dynamically_registered="True" super_call="p0, p1" activate_call="p0, p1" />
+        <constructor name="VirtualScrollViewWrapper" method="n_.ctor:(Landroid/content/Context;)V:" jni_signature="(Landroid/content/Context;)V" managed_parameters="Android.Content.Context, Mono.Android" params="android.content.Context p0" retval="void" is_dynamically_registered="True" super_call="p0" activate_call="p0" />
+      </constructors>
+      <methods>
+        <method name="onMeasure" method="n_onMeasure:(II)V:GetOnMeasure_IIHandler" jni_signature="(II)V" params="int p0, int p1" retval="void" super_call="p0, p1" activate_call="p0, p1" />
+        <method name="onLayout" method="n_onLayout:(ZIIII)V:GetOnLayout_ZIIIIHandler" jni_signature="(ZIIII)V" params="boolean p0, int p1, int p2, int p3, int p4" retval="void" super_call="p0, p1, p2, p3, p4" activate_call="p0, p1, p2, p3, p4" />
+      </methods>
+    </type>
+  </jcw-types>
+  <acw-types partial-assembly-name="Nalu.Maui.VirtualScroll" module-name="Nalu.Maui.VirtualScroll.dll">
+    <type assembly-qualified-name="Nalu.AnimatorIsRunningListener, Nalu.Maui.VirtualScroll, Version=10.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="nalu.AnimatorIsRunningListener" java-key="crc64d03425a244440d8e.AnimatorIsRunningListener" managed-key="Nalu.AnimatorIsRunningListener" partial-assembly-qualified-name="Nalu.AnimatorIsRunningListener, Nalu.Maui.VirtualScroll" />
+    <type assembly-qualified-name="Nalu.EmptyVirtualScrollRecyclerViewAdapter, Nalu.Maui.VirtualScroll, Version=10.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="nalu.EmptyVirtualScrollRecyclerViewAdapter" java-key="crc64d03425a244440d8e.EmptyVirtualScrollRecyclerViewAdapter" managed-key="Nalu.EmptyVirtualScrollRecyclerViewAdapter" partial-assembly-qualified-name="Nalu.EmptyVirtualScrollRecyclerViewAdapter, Nalu.Maui.VirtualScroll" />
+    <type assembly-qualified-name="Nalu.VirtualScrollHandler+SwipeRefreshListener, Nalu.Maui.VirtualScroll, Version=10.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="nalu.VirtualScrollHandler_SwipeRefreshListener" java-key="crc64d03425a244440d8e.VirtualScrollHandler_SwipeRefreshListener" managed-key="Nalu.VirtualScrollHandler.SwipeRefreshListener" partial-assembly-qualified-name="Nalu.VirtualScrollHandler+SwipeRefreshListener, Nalu.Maui.VirtualScroll" />
+    <type assembly-qualified-name="Nalu.VirtualScrollRecyclerView, Nalu.Maui.VirtualScroll, Version=10.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="nalu.VirtualScrollRecyclerView" java-key="crc64d03425a244440d8e.VirtualScrollRecyclerView" managed-key="Nalu.VirtualScrollRecyclerView" partial-assembly-qualified-name="Nalu.VirtualScrollRecyclerView, Nalu.Maui.VirtualScroll" />
+    <type assembly-qualified-name="Nalu.VirtualScrollRecyclerViewAdapter, Nalu.Maui.VirtualScroll, Version=10.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="nalu.VirtualScrollRecyclerViewAdapter" java-key="crc64d03425a244440d8e.VirtualScrollRecyclerViewAdapter" managed-key="Nalu.VirtualScrollRecyclerViewAdapter" partial-assembly-qualified-name="Nalu.VirtualScrollRecyclerViewAdapter, Nalu.Maui.VirtualScroll" />
+    <type assembly-qualified-name="Nalu.VirtualScrollRecyclerViewLinearSmoothScroller, Nalu.Maui.VirtualScroll, Version=10.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="nalu.VirtualScrollRecyclerViewLinearSmoothScroller" java-key="crc64d03425a244440d8e.VirtualScrollRecyclerViewLinearSmoothScroller" managed-key="Nalu.VirtualScrollRecyclerViewLinearSmoothScroller" partial-assembly-qualified-name="Nalu.VirtualScrollRecyclerViewLinearSmoothScroller, Nalu.Maui.VirtualScroll" />
+    <type assembly-qualified-name="Nalu.VirtualScrollRecyclerViewScrollHelper, Nalu.Maui.VirtualScroll, Version=10.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="nalu.VirtualScrollRecyclerViewScrollHelper" java-key="crc64d03425a244440d8e.VirtualScrollRecyclerViewScrollHelper" managed-key="Nalu.VirtualScrollRecyclerViewScrollHelper" partial-assembly-qualified-name="Nalu.VirtualScrollRecyclerViewScrollHelper, Nalu.Maui.VirtualScroll" />
+    <type assembly-qualified-name="Nalu.VirtualScrollRecyclerViewScrollListener, Nalu.Maui.VirtualScroll, Version=10.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="nalu.VirtualScrollRecyclerViewScrollListener" java-key="crc64d03425a244440d8e.VirtualScrollRecyclerViewScrollListener" managed-key="Nalu.VirtualScrollRecyclerViewScrollListener" partial-assembly-qualified-name="Nalu.VirtualScrollRecyclerViewScrollListener, Nalu.Maui.VirtualScroll" />
+    <type assembly-qualified-name="Nalu.VirtualScrollRecyclerViewScrollStateListener, Nalu.Maui.VirtualScroll, Version=10.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="nalu.VirtualScrollRecyclerViewScrollStateListener" java-key="crc64d03425a244440d8e.VirtualScrollRecyclerViewScrollStateListener" managed-key="Nalu.VirtualScrollRecyclerViewScrollStateListener" partial-assembly-qualified-name="Nalu.VirtualScrollRecyclerViewScrollStateListener, Nalu.Maui.VirtualScroll" />
+    <type assembly-qualified-name="Nalu.VirtualScrollTouchHelperCallback, Nalu.Maui.VirtualScroll, Version=10.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="nalu.VirtualScrollTouchHelperCallback" java-key="crc64d03425a244440d8e.VirtualScrollTouchHelperCallback" managed-key="Nalu.VirtualScrollTouchHelperCallback" partial-assembly-qualified-name="Nalu.VirtualScrollTouchHelperCallback, Nalu.Maui.VirtualScroll" />
+    <type assembly-qualified-name="Nalu.VirtualScrollViewHolder, Nalu.Maui.VirtualScroll, Version=10.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="nalu.VirtualScrollViewHolder" java-key="crc64d03425a244440d8e.VirtualScrollViewHolder" managed-key="Nalu.VirtualScrollViewHolder" partial-assembly-qualified-name="Nalu.VirtualScrollViewHolder, Nalu.Maui.VirtualScroll" />
+    <type assembly-qualified-name="Nalu.VirtualScrollViewWrapper, Nalu.Maui.VirtualScroll, Version=10.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="nalu.VirtualScrollViewWrapper" java-key="crc64d03425a244440d8e.VirtualScrollViewWrapper" managed-key="Nalu.VirtualScrollViewWrapper" partial-assembly-qualified-name="Nalu.VirtualScrollViewWrapper, Nalu.Maui.VirtualScroll" />
+  </acw-types>
+</api>

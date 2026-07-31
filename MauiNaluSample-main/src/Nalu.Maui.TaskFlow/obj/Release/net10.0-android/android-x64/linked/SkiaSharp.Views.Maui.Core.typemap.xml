@@ -1,0 +1,7 @@
+<api type="release" assembly-name="SkiaSharp.Views.Maui.Core" mvid="0c400c66bdc44320a01e01fc8f2577de">
+  <module assembly-name="SkiaSharp.Views.Maui.Core" mvid="0c400c66bdc44320a01e01fc8f2577de" mvid-bytes="ZgxADMS9IEOgHgH8jyV33g==">
+    <types-scratch>
+      <entry key="crc64eaf685e082aef0e5/SKGLViewHandler_MauiSKGLTextureView" java-name="crc64eaf685e082aef0e5/SKGLViewHandler_MauiSKGLTextureView" managed-type-name="SkiaSharp.Views.Maui.Handlers.SKGLViewHandler/MauiSKGLTextureView" token="33554453" />
+    </types-scratch>
+  </module>
+</api>

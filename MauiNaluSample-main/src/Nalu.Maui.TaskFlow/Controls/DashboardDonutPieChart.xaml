@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TimeTracker.Controls.DashboardDonutPieChart">
+
+    <Grid x:Name="Root" HorizontalOptions="Center" VerticalOptions="Center" Padding="5" WidthRequest="150" HeightRequest="150">
+        <GraphicsView x:Name="Graphics" HorizontalOptions="Center" VerticalOptions="Center" />
+        <!--<Label x:Name="CenterLabel" HorizontalOptions="Center" VerticalOptions="Center" Text="0%" />-->
+    </Grid>
+
+
+</ContentView>
+
+

@@ -1,0 +1,53 @@
+package crc6405d3442bc172c5a3;
+
+
+public class NaluShellItemRenderer
+	extends crc640ec207abc449b2ca.ShellItemRendererBase
+	implements
+		mono.android.IGCUserPeer
+{
+
+	public NaluShellItemRenderer ()
+	{
+		super ();
+		if (getClass () == NaluShellItemRenderer.class) {
+			mono.android.TypeManager.Activate ("Nalu.NaluShellItemRenderer, Nalu.Maui.Navigation", "", this, new java.lang.Object[] {  });
+		}
+	}
+
+	public NaluShellItemRenderer (int p0)
+	{
+		super (p0);
+		if (getClass () == NaluShellItemRenderer.class) {
+			mono.android.TypeManager.Activate ("Nalu.NaluShellItemRenderer, Nalu.Maui.Navigation", "System.Int32, System.Private.CoreLib", this, new java.lang.Object[] { p0 });
+		}
+	}
+
+	public android.view.View onCreateView (android.view.LayoutInflater p0, android.view.ViewGroup p1, android.os.Bundle p2)
+	{
+		return n_onCreateView (p0, p1, p2);
+	}
+
+	private native android.view.View n_onCreateView (android.view.LayoutInflater p0, android.view.ViewGroup p1, android.os.Bundle p2);
+
+	public void onDestroy ()
+	{
+		n_onDestroy ();
+	}
+
+	private native void n_onDestroy ();
+
+	private java.util.ArrayList refList;
+	public void monodroidAddReference (java.lang.Object obj)
+	{
+		if (refList == null)
+			refList = new java.util.ArrayList ();
+		refList.add (obj);
+	}
+
+	public void monodroidClearReferences ()
+	{
+		if (refList != null)
+			refList.clear ();
+	}
+}

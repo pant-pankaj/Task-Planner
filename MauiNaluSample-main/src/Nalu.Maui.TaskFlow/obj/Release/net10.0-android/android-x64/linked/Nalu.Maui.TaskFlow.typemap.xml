@@ -1,0 +1,8 @@
+<api type="release" assembly-name="Nalu.Maui.TaskFlow" mvid="15051c5845e94bd9baf19f0911368676">
+  <module assembly-name="Nalu.Maui.TaskFlow" mvid="15051c5845e94bd9baf19f0911368676" mvid-bytes="WBwFFelF2Uu68Z8JETaGdg==">
+    <types-scratch>
+      <entry key="crc6411dcdb7368f69a57/MainActivity" java-name="crc6411dcdb7368f69a57/MainActivity" managed-type-name="TimeTracker.MainActivity" token="33554445" />
+      <entry key="crc6411dcdb7368f69a57/MainApplication" java-name="crc6411dcdb7368f69a57/MainApplication" managed-type-name="TimeTracker.MainApplication" token="33554446" />
+    </types-scratch>
+  </module>
+</api>

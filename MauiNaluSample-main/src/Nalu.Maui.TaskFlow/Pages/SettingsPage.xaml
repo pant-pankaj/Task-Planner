@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:nalu="https://nalu-development.github.com/nalu/layouts"
+             xmlns:pm="clr-namespace:TimeTracker.PageModels"
+             xmlns:mod="clr-namespace:TimeTracker.Models"
+             xmlns:local="clr-namespace:TimeTracker.Pages"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="TimeTracker.Pages.SettingsPage"
+             x:DataType="pm:SettingsPageModel"
+             Title="Settings">
+
+    <ContentPage.Resources>
+        <local:BoolToChipOpacityConverter x:Key="BoolToChipOpacity" />
+        <local:TagMatchModeToOpacityConverter x:Key="TagMatchModeToOpacity" />
+    </ContentPage.Resources>
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="15">
+
+            <!--<Label Text="⚙️ Settings"
+                   Style="{StaticResource HeadingStyle}" />-->
+
+            <!-- Tag Chips with HorizontalWrapLayout -->
+            <!--<Border Style="{StaticResource CardStyle}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="🏷️ Filter by Tags"
+                           Style="{StaticResource SubheadingStyle}" />
+                    <Label Text="Uses HorizontalWrapLayout — chips flow naturally and wrap to the next line"
+                           Style="{StaticResource CaptionStyle}" />
+
+                    <nalu:HorizontalWrapLayout HorizontalSpacing="8"
+                                               VerticalSpacing="8"
+                                               BindableLayout.ItemsSource="{Binding TagChips}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="pm:TagChip">
+                                <Border StrokeThickness="0"
+                                        Padding="12,6"
+                                        StrokeShape="RoundRectangle 14"
+                                        BackgroundColor="{StaticResource Primary}"
+                                        Opacity="{Binding IsSelected, Converter={StaticResource BoolToChipOpacity}}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleTagCommand}"
+                                                              CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                    <Label Text="{Binding Name}"
+                                           TextColor="White"
+                                           FontFamily="OpenSansSemibold"
+                                           FontSize="13" />
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </nalu:HorizontalWrapLayout>
+
+                    <Border StrokeThickness="0"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceLight_Light}, Dark={StaticResource SurfaceLight_Dark}}"
+                            Padding="12"
+                            StrokeShape="RoundRectangle 14">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Tag match mode"
+                                   Style="{StaticResource CaptionStyle}" />
+                            <HorizontalStackLayout Spacing="10">
+                                <Button Text="OR"
+                                        Command="{Binding SetTagMatchModeCommand}"
+                                        CommandParameter="or"
+                                        BackgroundColor="{StaticResource Primary}"
+                                        TextColor="White"
+                                        Opacity="{Binding TagMatchMode, Converter={StaticResource TagMatchModeToOpacity}, ConverterParameter={x:Static mod:TagMatchMode.Or}}"
+                                        />
+                                <Button Text="AND"
+                                        Command="{Binding SetTagMatchModeCommand}"
+                                        CommandParameter="and"
+                                        BackgroundColor="{StaticResource Primary}"
+                                        TextColor="White"
+                                        Opacity="{Binding TagMatchMode, Converter={StaticResource TagMatchModeToOpacity}, ConverterParameter={x:Static mod:TagMatchMode.And}}"
+                                        />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>-->
+
+            <!-- Theme Toggle with ToggleTemplate -->
+            <Border Style="{StaticResource CardStyle}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="🎨 Theme"
+                           Style="{StaticResource SubheadingStyle}" />
+                    <Label Text="Instantly change your look with a smooth, seamless transition."
+                           Style="{StaticResource CaptionStyle}" />
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <nalu:ToggleTemplate Value="{Binding IsDarkMode}">
+                            <nalu:ToggleTemplate.WhenFalse>
+                                <DataTemplate>
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Label Text="&#xe518;"
+                                               FontFamily="MaterialFilled"
+                                               FontSize="24"
+                                               TextColor="#FDCB6E"
+                                               VerticalOptions="Center" />
+                                        <Label Text="Light Mode"
+                                               Style="{StaticResource BodyStyle}"
+                                               VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                </DataTemplate>
+                            </nalu:ToggleTemplate.WhenFalse>
+                            <nalu:ToggleTemplate.WhenTrue>
+                                <DataTemplate>
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Label Text="&#xef72;"
+                                               FontFamily="MaterialFilled"
+                                               FontSize="24"
+                                               TextColor="#6C5CE7"
+                                               VerticalOptions="Center" />
+                                        <Label Text="Dark Mode"
+                                               Style="{StaticResource BodyStyle}"
+                                               VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                </DataTemplate>
+                            </nalu:ToggleTemplate.WhenTrue>
+                        </nalu:ToggleTemplate>
+
+                        <Switch Grid.Column="1"
+                                IsToggled="{Binding IsDarkMode}"
+                                OnColor="{StaticResource Primary}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+           
+                <VerticalStackLayout Padding="10,5">
+                    <VerticalStackLayout >
+                        <Label
+                             Text="Help and Support" Style="{StaticResource SubheadingStyle}"
+                             FontAttributes="Bold"/>
+
+                        <Label Style="{StaticResource CaptionStyle}"
+                             Text="Find answers to common questions or open the complete documentation."
+                             TextColor="Gray"/>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            
+            <Border Style="{StaticResource CardStyle}" Padding="0">
+                    <VerticalStackLayout>
+                        <nalu:ExpanderViewBox CollapsedHeight="48"
+           IsExpanded="{Binding ShowStarted}">
+                            <VerticalStackLayout>
+                                <Grid ColumnDefinitions="*,Auto" Padding="16,12">
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding ToggleStartCommand}" />
+                                    </Grid.GestureRecognizers>
+                                    <Label
+                  Text="🚀 Getting Started"
+                  FontAttributes="Bold"
+                   Style="{StaticResource SubheadingStyle}"/>
+                                    <Label Grid.Column="1"
+        Text="&#xe5cf;"
+        FontFamily="MaterialFilled"
+        FontSize="24"
+        TextColor="{AppThemeBinding Light=#B2BEC3, Dark=#5A6068}"
+        VerticalOptions="Center" />
+                                </Grid>
+                                <VerticalStackLayout
+                     Padding="10"
+                     Spacing="12">
+
+                                    <Label Style="{StaticResource BodyStyle}"
+                     Text="Learn how to create tasks, organize work, and begin tracking your time in just a few minutes."/>
+
+                                    <Button Style="{StaticResource CaptionStyle}"
+                     Text="Read Complete Guide"
+                     Clicked="OnOpenWebsite"/>
+
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </nalu:ExpanderViewBox>
+                    </VerticalStackLayout>
+                </Border>
+            <Border Style="{StaticResource CardStyle}" Padding="0">
+                        <VerticalStackLayout>
+                            <nalu:ExpanderViewBox CollapsedHeight="48"
+                              IsExpanded="{Binding ShowFAQ}">
+                                <VerticalStackLayout>
+                                    <Grid ColumnDefinitions="*,Auto" Padding="16,12">
+                                        <Grid.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding ToggleFAQCommand}" />
+                                        </Grid.GestureRecognizers>
+                                        <Label
+                                     Text="❓ Frequently Asked Questions"
+                                      Style="{StaticResource SubheadingStyle}"
+                                     FontAttributes="Bold"></Label>
+                                        <Label Grid.Column="1"
+                           Text="&#xe5cf;"
+                           FontFamily="MaterialFilled"
+                           FontSize="24"
+                           TextColor="{AppThemeBinding Light=#B2BEC3, Dark=#5A6068}"
+                           VerticalOptions="Center" />
+                                    </Grid>
+                                    <VerticalStackLayout
+                                    Padding="10"
+                                    Spacing="12">
+
+                                        <Label Style="{StaticResource BodyStyle}"
+                                Text="Find solutions to common questions about tasks, time logs, reports, backups, and settings."/>
+
+                                        <Button Style="{StaticResource CaptionStyle}"
+    Text="View FAQs"
+    Clicked="OnOpenSupport"/>
+                                    </VerticalStackLayout>
+                                </VerticalStackLayout>
+                            </nalu:ExpanderViewBox>
+                        </VerticalStackLayout>
+                    </Border>
+ <Border Style="{StaticResource CardStyle}" Padding="0">
+                        <VerticalStackLayout>
+                            <nalu:ExpanderViewBox CollapsedHeight="48"
+                              IsExpanded="{Binding ShowPrivacy}">
+                                <VerticalStackLayout>
+                                    <Grid ColumnDefinitions="*,Auto" Padding="16,12">
+                                        <Grid.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding TogglePrivacyCommand}" />
+                                        </Grid.GestureRecognizers>
+                                        <Label
+                                     Text="🔒 Privacy"
+                                      Style="{StaticResource SubheadingStyle}"
+                                     FontAttributes="Bold"/>
+                                        <Label Grid.Column="1"
+                           Text="&#xe5cf;"
+                           FontFamily="MaterialFilled"
+                           FontSize="24"
+                           TextColor="{AppThemeBinding Light=#B2BEC3, Dark=#5A6068}"
+                           VerticalOptions="Center" />
+                                    </Grid>
+                                    <VerticalStackLayout
+Padding="10"
+Spacing="12">
+
+                                        <Label Style="{StaticResource BodyStyle}"
+    Text="Time Tracker works completely offline. Your data stays on your device and is never collected or shared."/>
+
+                                        <Button Style="{StaticResource CaptionStyle}"
+    Text="Learn More"
+    Clicked="OnOpenPrivacy"/>
+                                    </VerticalStackLayout>
+                                </VerticalStackLayout>
+                            </nalu:ExpanderViewBox>
+                        </VerticalStackLayout>
+                    </Border>
+
+            <Border Style="{StaticResource CardStyle}" Padding="0">
+                <VerticalStackLayout>
+                    <nalu:ExpanderViewBox CollapsedHeight="48"
+                              IsExpanded="{Binding ShowHelp}">
+                        <VerticalStackLayout>
+                            <Grid ColumnDefinitions="*,Auto" Padding="16,12">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ToggleHelpCommand}" />
+                                </Grid.GestureRecognizers>
+                                <Label
+                                     Text="💬 Need More Help?"
+                                      Style="{StaticResource SubheadingStyle}"
+                                     FontAttributes="Bold"/>
+                                <Label Grid.Column="1"
+                           Text="&#xe5cf;"
+                           FontFamily="MaterialFilled"
+                           FontSize="24"
+                           TextColor="{AppThemeBinding Light=#B2BEC3, Dark=#5A6068}"
+                           VerticalOptions="Center" />
+                            </Grid>
+                            <VerticalStackLayout
+Padding="10"
+Spacing="12">
+
+                                <Label Style="{StaticResource BodyStyle}"
+    Text="Can't find what you're looking for? Visit our support center for additional assistance."/>
+
+                                <Button Style="{StaticResource CaptionStyle}"
+    Text="Open Support Center"
+    Clicked="OnOpenSupport"/>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </nalu:ExpanderViewBox>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- About section with ExpanderViewBox -->
+            <Border Style="{StaticResource CardStyle}" Padding="0">
+                <VerticalStackLayout>
+                    <nalu:ExpanderViewBox CollapsedHeight="48"
+                                          IsExpanded="{Binding ShowAbout}">
+                        <VerticalStackLayout>
+                            <Grid ColumnDefinitions="*,Auto" Padding="16,12">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ToggleAboutCommand}" />
+                                </Grid.GestureRecognizers>
+                                <Label Text="ℹ️ About Time Tracker"
+                                       Style="{StaticResource SubheadingStyle}"
+                                       VerticalOptions="Center" />
+                                <Label Grid.Column="1"
+                                       Text="&#xe5cf;"
+                                       FontFamily="MaterialFilled"
+                                       FontSize="24"
+                                       TextColor="{AppThemeBinding Light=#B2BEC3, Dark=#5A6068}"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                            <VerticalStackLayout Padding="16,0,16,16" Spacing="12">
+                                <Label Text="{Binding AppVersion}"
+                                       Style="{StaticResource BodyStyle}" />
+                                <Label Style="{StaticResource BodyStyle}"
+                                       Text="📱 About Time Tracker" />
+                                <Label Style="{StaticResource CaptionStyle}"
+                                       Text="Time Tracker is designed to help you plan, track, and complete your work efficiently—all in one place." />
+                                <Label Style="{StaticResource BodyStyle}"
+                                       Text="🏠 Dashboard" />
+                                <Label Style="{StaticResource CaptionStyle}"
+                                       Text="View your productivity at a glance with task statistics, progress charts, and quick actions." />
+                                <Label Style="{StaticResource BodyStyle}"
+                                       Text="✅ Tasks" />
+                                <Label Style="{StaticResource CaptionStyle}"
+                                       Text="Create tasks, organize them with priorities, categories, tags, and subtasks, and keep track of upcoming deadlines." />
+                                <Label Style="{StaticResource BodyStyle}"
+                                       Text="⏱ Time Logs" />
+                                <Label Style="{StaticResource CaptionStyle}"
+                                       Text="Record work sessions using the built-in timer and review previous entries to understand where your time is spent." />
+                                <Label Style="{StaticResource BodyStyle}"
+                                       Text="Why You'll Love Time Tracker" />
+                                <Label Style="{StaticResource CaptionStyle}"
+                                       Text="• Organize projects with ease &#10;• Stay focused with time tracking &#10;• Never miss important deadlines &#10;• Monitor productivity through visual reports &#10;• Keep everything securely stored on your device" />
+                                <Label Style="{StaticResource CaptionStyle}"
+                                       TextColor="{StaticResource Primary}"
+                                       Text="Built with ❤️ by the Danila Gifts" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </nalu:ExpanderViewBox>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Bottom spacer -->
+            <BoxView HeightRequest="80" Color="Transparent" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

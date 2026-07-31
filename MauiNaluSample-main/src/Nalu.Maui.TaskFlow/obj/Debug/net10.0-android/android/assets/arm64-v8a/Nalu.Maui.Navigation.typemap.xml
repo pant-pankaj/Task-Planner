@@ -1,0 +1,16 @@
+<api type="debug" assembly-name="Nalu.Maui.Navigation" mvid="6c0e7a16365d495980f1d5c5a27e72ac">
+  <java-to-managed>
+    <entry java-name="crc6405d3442bc172c5a3/NaluShellItemRenderer" managed-name="Nalu.NaluShellItemRenderer, Nalu.Maui.Navigation" managed-type-token-id="33554534" />
+    <entry java-name="crc6405d3442bc172c5a3/NaluShellItemRendererNavigationBlurSupportLayout" managed-name="Nalu.NaluShellItemRendererNavigationBlurSupportLayout, Nalu.Maui.Navigation" managed-type-token-id="33554535" />
+    <entry java-name="crc6405d3442bc172c5a3/NaluShellItemRendererNavigationLayout" managed-name="Nalu.NaluShellItemRendererNavigationLayout, Nalu.Maui.Navigation" managed-type-token-id="33554536" />
+    <entry java-name="crc6405d3442bc172c5a3/NaluShellItemRendererOuterLayout" managed-name="Nalu.NaluShellItemRendererOuterLayout, Nalu.Maui.Navigation" managed-type-token-id="33554537" />
+    <entry java-name="crc6405d3442bc172c5a3/NaluShellItemRendererTabBarLayout" managed-name="Nalu.NaluShellItemRendererTabBarLayout, Nalu.Maui.Navigation" managed-type-token-id="33554538" />
+  </java-to-managed>
+  <managed-to-java>
+    <entry java-name="crc6405d3442bc172c5a3/NaluShellItemRenderer" managed-name="Nalu.NaluShellItemRenderer, Nalu.Maui.Navigation" managed-type-token-id="33554534" />
+    <entry java-name="crc6405d3442bc172c5a3/NaluShellItemRendererNavigationBlurSupportLayout" managed-name="Nalu.NaluShellItemRendererNavigationBlurSupportLayout, Nalu.Maui.Navigation" managed-type-token-id="33554535" />
+    <entry java-name="crc6405d3442bc172c5a3/NaluShellItemRendererNavigationLayout" managed-name="Nalu.NaluShellItemRendererNavigationLayout, Nalu.Maui.Navigation" managed-type-token-id="33554536" />
+    <entry java-name="crc6405d3442bc172c5a3/NaluShellItemRendererOuterLayout" managed-name="Nalu.NaluShellItemRendererOuterLayout, Nalu.Maui.Navigation" managed-type-token-id="33554537" />
+    <entry java-name="crc6405d3442bc172c5a3/NaluShellItemRendererTabBarLayout" managed-name="Nalu.NaluShellItemRendererTabBarLayout, Nalu.Maui.Navigation" managed-type-token-id="33554538" />
+  </managed-to-java>
+</api>

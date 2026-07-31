@@ -1,0 +1,5 @@
+D:\MauiNaluSample-main\MauiNaluSample-main\src\Nalu.Maui.TaskFlow\bin\Release\net10.0-android\publish\com.timetrackerdanilla.app-Signed.aab
+D:\MauiNaluSample-main\MauiNaluSample-main\src\Nalu.Maui.TaskFlow\bin\Release\net10.0-android\publish\com.timetrackerdanilla.app.aab
+D:\MauiNaluSample-main\MauiNaluSample-main\src\Nalu.Maui.TaskFlow\bin\Release\net10.0-android\publish\com.timetrackerdanilla.app-Signed.apk
+D:\MauiNaluSample-main\MauiNaluSample-main\src\Nalu.Maui.TaskFlow\bin\Release\net10.0-android\publish\mapping.txt
+D:\MauiNaluSample-main\MauiNaluSample-main\src\Nalu.Maui.TaskFlow\bin\Release\net10.0-android\publish\_Microsoft.Android.Resource.Designer.dll

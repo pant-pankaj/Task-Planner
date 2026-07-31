@@ -1,0 +1,24 @@
+<api>
+  <jcw-types>
+    <type name="MainActivity" package="crc6411dcdb7368f69a57" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="crc6488302ad6e9e4df1a.MauiAppCompatActivity" partial_assembly_qualified_name="TimeTracker.MainActivity, Nalu.Maui.TaskFlow">
+      <constructors>
+        <constructor name="MainActivity" method="n_.ctor:()V:" jni_signature="()V" managed_parameters="" retval="void" is_dynamically_registered="True" />
+        <constructor name="MainActivity" method="n_.ctor:(I)V:" jni_signature="(I)V" managed_parameters="System.Int32, System.Private.CoreLib" params="int p0" retval="void" is_dynamically_registered="True" super_call="p0" activate_call="p0" />
+      </constructors>
+    </type>
+    <type name="MainApplication" package="crc6411dcdb7368f69a57" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="crc6488302ad6e9e4df1a.MauiApplication" is_application="True" partial_assembly_qualified_name="TimeTracker.MainApplication, Nalu.Maui.TaskFlow" application_constructor="MainApplication" />
+    <type name="WebAuthenticationCallbackActivity" package="crc6457d6bc257b22fa36" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="crc6468b6408a11370c2f.WebAuthenticatorCallbackActivity" partial_assembly_qualified_name="TimeTracker.Platforms.Android.WebAuthenticationCallbackActivity, Nalu.Maui.TaskFlow">
+      <constructors>
+        <constructor name="WebAuthenticationCallbackActivity" method="n_.ctor:()V:" jni_signature="()V" managed_parameters="" retval="void" is_dynamically_registered="True" />
+      </constructors>
+      <methods>
+        <method name="onCreate" method="n_onCreate:(Landroid/os/Bundle;)V:GetOnCreate_Landroid_os_Bundle_Handler" jni_signature="(Landroid/os/Bundle;)V" params="android.os.Bundle p0" retval="void" is_dynamically_registered="True" super_call="p0" activate_call="p0" />
+      </methods>
+    </type>
+  </jcw-types>
+  <acw-types partial-assembly-name="Nalu.Maui.TaskFlow" module-name="Nalu.Maui.TaskFlow.dll">
+    <type assembly-qualified-name="TimeTracker.MainActivity, Nalu.Maui.TaskFlow, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="timetracker.MainActivity" java-key="crc6411dcdb7368f69a57.MainActivity" managed-key="TimeTracker.MainActivity" partial-assembly-qualified-name="TimeTracker.MainActivity, Nalu.Maui.TaskFlow" />
+    <type assembly-qualified-name="TimeTracker.MainApplication, Nalu.Maui.TaskFlow, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="timetracker.MainApplication" java-key="crc6411dcdb7368f69a57.MainApplication" managed-key="TimeTracker.MainApplication" partial-assembly-qualified-name="TimeTracker.MainApplication, Nalu.Maui.TaskFlow" />
+    <type assembly-qualified-name="TimeTracker.Platforms.Android.WebAuthenticationCallbackActivity, Nalu.Maui.TaskFlow, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="timetracker.platforms.android.WebAuthenticationCallbackActivity" java-key="crc6457d6bc257b22fa36.WebAuthenticationCallbackActivity" managed-key="TimeTracker.Platforms.Android.WebAuthenticationCallbackActivity" partial-assembly-qualified-name="TimeTracker.Platforms.Android.WebAuthenticationCallbackActivity, Nalu.Maui.TaskFlow" />
+  </acw-types>
+</api>

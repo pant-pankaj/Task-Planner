@@ -1,0 +1,559 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pm="clr-namespace:TimeTracker.PageModels"
+             xmlns:m="clr-namespace:TimeTracker.Models"             
+             x:Class="TimeTracker.Pages.TaskEditorPage"
+             x:DataType="pm:TaskEditorPageModel"
+             Title="{Binding PageTitle}">
+ <ContentPage.Resources>
+        <!-- Todo Colors -->
+        <m:IndexToColorConverter x:Key="TodoBg" SelectedColor="#2E7D32" UnselectedColor="Transparent"/>
+        <m:IndexToColorConverter x:Key="TodoTxt" SelectedColor="White" UnselectedColor="#2E7D32"/>
+
+        <!-- InProgress Colors -->
+        <m:IndexToColorConverter x:Key="ProgressBg" SelectedColor="#FB8C00" UnselectedColor="Transparent"/>
+        <m:IndexToColorConverter x:Key="ProgressTxt" SelectedColor="White" UnselectedColor="#FB8C00"/>
+
+        <!-- Done Colors -->
+        <m:IndexToColorConverter x:Key="DoneBg" SelectedColor="#1565C0" UnselectedColor="Transparent"/>
+        <m:IndexToColorConverter x:Key="DoneTxt" SelectedColor="White" UnselectedColor="#1565C0"/>
+    </ContentPage.Resources>
+    <!--<Shell.TitleView>
+        <Grid ColumnDefinitions="Auto,*"
+                Padding="0,0,12,0">
+            --><!-- Back button (option A: only back + title on New Task) --><!--
+            <Button Grid.Column="0"
+                    Text="←"
+                    Command="{Binding GoBackCommand}"
+
+                    BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light=#2D3436, Dark=#ECEDEE}"
+                    FontSize="18"
+                    Padding="0"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center"
+                    IsVisible="{Binding IsEditTask}"/>
+
+            <VerticalStackLayout Grid.Column="1"
+                    VerticalOptions="Center"
+                    Spacing="2">
+                <Label Text="{Binding PageTitle}"
+                       FontFamily="OpenSansSemibold"
+                        FontSize="18"
+                       TextColor="{AppThemeBinding Light=#2D3436, Dark=#ECEDEE}"/>
+
+
+            </VerticalStackLayout>
+
+            --><!-- Removed extra add/new button from top navigation --><!--
+
+
+        </Grid>
+    </Shell.TitleView>-->
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="16">
+
+            <!-- Title -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Title"
+                        Style="{StaticResource SubheadingStyle}"/>
+                <Border Style="{StaticResource CardStyle}"
+                        Padding="4,0">
+                    <Entry Text="{Binding Title}"
+                           Placeholder="What needs to be done?"
+                           FontFamily="OpenSansRegular"
+                           FontSize="16"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Description -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Description"
+                        Style="{StaticResource SubheadingStyle}"/>
+                <Border Style="{StaticResource CardStyle}"
+                        Padding="4,0">
+                    <Editor Text="{Binding Description}"
+                            Placeholder="Add details..."
+                            FontFamily="OpenSansRegular"
+                            FontSize="14"
+                            HeightRequest="100"
+                            AutoSize="TextChanges"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Priority Selector -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Priority"
+                        Style="{StaticResource SubheadingStyle}"/>
+                <Grid ColumnDefinitions="*,*,*"
+                        ColumnSpacing="8">
+                    <Border Grid.Column="0"
+                            BackgroundColor="{Binding HighBg}"
+                            Stroke="#E53935"
+                            StrokeThickness="2"
+                         HeightRequest="45"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="0,4">
+                        <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label Text="&#xE002;"
+                                    TextColor="{Binding HighFg}"
+                                   HorizontalOptions="Center"
+                                    FontSize="24"
+                                    FontFamily="MaterialOutlined"/>
+                            <Label Text="High"
+                                   HorizontalOptions="Center"
+                                   FontSize="14"
+                                   VerticalOptions="Center"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="{Binding HighFg}"/>
+                        </HorizontalStackLayout>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SelectPriorityCommand}"
+                                    CommandParameter="0"/>
+                        </Border.GestureRecognizers>
+                    </Border>
+                    <Border Grid.Column="1"
+                            BackgroundColor="{Binding MediumBg}"
+                            Stroke="#FB8C00"
+                            StrokeThickness="2"
+                           HeightRequest="45"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="0,4">
+                        <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label Text="&#xE88E;"
+                                    TextColor="{Binding MediumFg}"
+                                   HorizontalOptions="Center"
+                                    FontSize="24"
+                                    FontFamily="MaterialOutlined"/>
+                            <Label Text="Medium"
+                                   HorizontalOptions="Center"
+                                   FontSize="14"
+                                   VerticalOptions="Center"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="{Binding MediumFg}"/>
+                        </HorizontalStackLayout>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SelectPriorityCommand}"
+                                    CommandParameter="1"/>
+                        </Border.GestureRecognizers>
+                    </Border>
+                    <Border Grid.Column="2"
+                            BackgroundColor="{Binding LowBg}"
+                            Stroke="#43A047"
+                            StrokeThickness="2"
+                            HeightRequest="45"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="0,4">
+                        <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label Text="&#xE16D;"
+                                     TextColor="{Binding LowFg}"
+                                    HorizontalOptions="Center"
+                                     FontSize="24"
+                                     FontFamily="MaterialOutlined"/>
+                            <Label Text="Low"
+                                    HorizontalOptions="Center"
+                                    FontSize="14"
+                                    VerticalOptions="Center"
+                                    FontFamily="OpenSansSemibold"
+                                    TextColor="{Binding LowFg}"/>
+                        </HorizontalStackLayout>                        
+                        
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SelectPriorityCommand}"
+                                    CommandParameter="2"/>
+                        </Border.GestureRecognizers>
+                    </Border>
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- Due Date -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Due Date"
+                        Style="{StaticResource SubheadingStyle}"/>
+                <Border Style="{StaticResource CardStyle}"
+                        Padding="12,8">
+                    <DatePicker Date="{Binding DueDate}"
+                                FontFamily="OpenSansRegular"
+                                FontSize="16"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Tags -->
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Tags"
+                        Style="{StaticResource SubheadingStyle}"/>
+
+
+                <!-- Suggestions: horizontal clickable chips -->
+                <CollectionView ItemsSource="{Binding TagSuggestions}"
+                                SelectionMode="None"
+                                x:DataType="x:String"
+                                BackgroundColor="Transparent"
+                                Margin="0">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Horizontal"
+                                ItemSpacing="8"/>
+                    </CollectionView.ItemsLayout>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource CardStyle}"
+                                    Padding="8"
+                                    Margin="0">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectTagSuggestionCommand}"
+                                        CommandParameter="{Binding .}"/>
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding .}"
+                                       FontFamily="OpenSansSemibold"
+                                       FontSize="13"
+                                       VerticalOptions="Center"/>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    <CollectionView.Triggers>
+                        <DataTrigger TargetType="CollectionView"
+                                     Binding="{Binding TagSuggestions.Count}"
+                                     Value="0">
+                            <Setter Property="IsVisible"
+                                    Value="False"/>
+                        </DataTrigger>
+                    </CollectionView.Triggers>
+                </CollectionView>
+
+                <BoxView HeightRequest="1" Color="Gray" />
+
+                <!-- Selected tags as chips with horizontal scrolling -->
+                <CollectionView ItemsSource="{Binding TagsChips}"
+                                x:DataType="x:String"
+                                SelectionMode="None">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Horizontal"
+                                ItemSpacing="8"/>
+                    </CollectionView.ItemsLayout>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource CardStyle}"
+                                    Padding="8"
+                                    Margin="0,0,0,0">
+                                <Grid ColumnDefinitions="*,Auto"
+                                        ColumnSpacing="1">
+                                    <Label Text="{Binding .}"
+                                           FontFamily="OpenSansSemibold"
+                                           FontSize="13"
+                                           VerticalOptions="Center"/>
+                                    <Button Text="&#xE15C;"
+                                            Grid.Column="1"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RemoveTagCommand}"
+                                            CommandParameter="{Binding .}"
+                                             FontFamily="MaterialOutlined"
+                                            Style="{StaticResource SecondaryButtonStyle}"
+                                            Padding="4,0"
+                                            FontSize="18"
+                                            BackgroundColor="Transparent"
+                                            TextColor="#99FF0000"
+                                            VerticalOptions="Center"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                <CollectionView.Triggers>
+                        <DataTrigger TargetType="CollectionView"
+                                     Binding="{Binding TagsChips.Count}"
+                                     Value="0">
+                            <Setter Property="IsVisible"
+                                    Value="False"/>
+                        </DataTrigger>
+                    </CollectionView.Triggers>
+                </CollectionView>
+
+
+            </VerticalStackLayout>
+
+<!-- Estimated / Actual Duration (clock-style) -->
+            <Grid ColumnDefinitions="*,*"
+                    RowDefinitions="Auto,Auto"
+                    ColumnSpacing="12">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Estimated Time"
+                            Style="{StaticResource SubheadingStyle}"/>
+
+                    <Border Style="{StaticResource CardStyle}"
+                            Padding="6,8"
+                            StrokeThickness="0">
+                        <Grid ColumnDefinitions="Auto,Auto"
+                              ColumnSpacing="5"
+                              VerticalOptions="Center">
+                            <Label Grid.Column="0"
+                                   Text="🕒"
+                                   FontSize="14"
+                                   VerticalOptions="Center"/>                          
+                           
+                              <Label Text="{Binding EstimatedDurationText}"
+                                Grid.Column="1"
+                           FontFamily="OpenSansRegular"
+                           FontSize="14"
+                                     VerticalOptions="Center"
+                                     FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#5F6B73, Dark=#9AA4AD}"/>
+
+                            <TimePicker Grid.Column="1"
+                                      Time="{Binding EstimatedDurationTime, Mode=TwoWay}"
+                                      Format="HH:mm"
+                                        HeightRequest="25"
+                                      TextColor="Transparent"
+                                      FontFamily="OpenSansRegular"
+                                      FontSize="14"
+                                      HorizontalOptions="Fill"/>
+
+                        </Grid>
+                    </Border>
+
+                  
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="4"
+                        Grid.Column="1">
+                    <Label Text="Actual Time"
+                            Style="{StaticResource SubheadingStyle}"/>
+
+                    <Border Style="{StaticResource CardStyle}"
+                            Padding="5,8"
+                            StrokeThickness="2"
+                            Stroke="{Binding ActualVsEstimatedStrokeColor}">
+                        <Grid ColumnDefinitions="Auto,Auto"
+                              ColumnSpacing="5"
+                              VerticalOptions="Center">
+                            <Label Grid.Column="0"
+                                   Text="⏱️"
+                                   FontSize="14"
+                                   VerticalOptions="Center"/>                          
+
+                            <Label Text="{Binding ActualDurationText}"
+                                   Grid.Column="1"
+                                    FontFamily="OpenSansRegular"
+                                   VerticalOptions="Center"
+                                   FontAttributes="Bold"
+                                   FontSize="14"
+                                    TextColor="{Binding ActualVsEstimatedTextColor}"/>
+
+                            <TimePicker Grid.Column="1"
+                                        HeightRequest="25"
+                                  Time="{Binding ActualDurationTime, Mode=TwoWay}"
+                                  Format="HH:mm"
+                                  TextColor="Transparent"
+                                  FontFamily="OpenSansRegular"
+                                  FontSize="14"
+                                  HorizontalOptions="Fill"/>
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+            </Grid>
+
+
+
+            <!-- Category -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Category"
+                        Style="{StaticResource SubheadingStyle}"/>
+                <Border Style="{StaticResource CardStyle}"
+                        Padding="4,0">
+                    <Entry Text="{Binding Category}"
+                           Placeholder="Work, Personal..."
+                           FontFamily="OpenSansRegular"
+                           FontSize="14"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Status -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Status"
+                        Style="{StaticResource SubheadingStyle}"/>
+
+               <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+
+        <!-- COLUMN 0: TODO -->
+        <Border Grid.Column="0"
+                Stroke="#2E7D32"
+                StrokeThickness="2"
+                StrokeShape="RoundRectangle 12"
+                HeightRequest="45"
+                Padding="0,4"
+                BackgroundColor="{Binding SelectedStatusIndex, Converter={StaticResource TodoBg}, ConverterParameter=0}">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding SelectStatusCommand}" CommandParameter="0"/>
+            </Border.GestureRecognizers>
+                        <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label Text="&#xF0C5;" FontFamily="MaterialOutlined" FontSize="24" 
+                                   TextColor="{Binding SelectedStatusIndex, Converter={StaticResource TodoTxt}, ConverterParameter=0}"/>
+                            <Label Text="Todo"
+                                   HorizontalOptions="Center"
+                                   FontSize="14"
+                                   VerticalOptions="Center"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="{Binding SelectedStatusIndex, Converter={StaticResource TodoTxt}, ConverterParameter=0}"/>
+                        </HorizontalStackLayout>  
+                        
+                        <!--<Label Text="&#xF0C5;" FontFamily="MaterialOutlined" FontSize="24" />-->
+                        <!--<Label Text="&#xF0121; Todo"
+                   HorizontalOptions="Center"
+                   FontSize="14"
+                   FontFamily="OpenSansSemibold"
+                   TextColor="{Binding SelectedStatusIndex, Converter={StaticResource TodoTxt}, ConverterParameter=0}"/>-->
+        </Border>
+
+        <!-- COLUMN 1: IN PROGRESS -->
+        <Border Grid.Column="1"
+                Stroke="#FB8C00"
+                StrokeThickness="2"
+                StrokeShape="RoundRectangle 12"
+                HeightRequest="45"
+                Padding="0,4"
+                BackgroundColor="{Binding SelectedStatusIndex, Converter={StaticResource ProgressBg}, ConverterParameter=1}">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding SelectStatusCommand}" CommandParameter="1"/>
+            </Border.GestureRecognizers>
+                        <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label Text="&#xF1BB;" FontFamily="MaterialOutlined" FontSize="24" 
+                                TextColor="{Binding SelectedStatusIndex, Converter={StaticResource ProgressTxt}, ConverterParameter=1}"/>
+                            <Label Text="InProgress"
+                                   HorizontalOptions="Center"
+                                   FontSize="14"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="{Binding SelectedStatusIndex, Converter={StaticResource ProgressTxt}, ConverterParameter=1}"/>
+                        </HorizontalStackLayout>
+
+                        <!--<Label Text="⏳ InProgress"
+                   HorizontalOptions="Center"
+                   FontSize="14"
+                   FontFamily="OpenSansSemibold"
+                   TextColor="{Binding SelectedStatusIndex, Converter={StaticResource ProgressTxt}, ConverterParameter=1}"/>-->
+        </Border>
+
+        <!-- COLUMN 2: DONE -->
+        <Border Grid.Column="2"
+                Stroke="#1565C0"
+                StrokeThickness="2"
+                StrokeShape="RoundRectangle 12"
+                HeightRequest="45"
+                Padding="0,4"
+                BackgroundColor="{Binding SelectedStatusIndex, Converter={StaticResource DoneBg}, ConverterParameter=2}">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding SelectStatusCommand}" CommandParameter="2"/>
+            </Border.GestureRecognizers>
+                        <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label Text="&#xEF76;" FontFamily="MaterialOutlined" FontSize="24" 
+        TextColor="{Binding SelectedStatusIndex, Converter={StaticResource DoneTxt}, ConverterParameter=2}"/>
+                            <Label Text="Done"
+           HorizontalOptions="Center"
+           FontSize="14"
+           FontFamily="OpenSansSemibold"
+           TextColor="{Binding SelectedStatusIndex, Converter={StaticResource DoneTxt}, ConverterParameter=2}"/>
+                        </HorizontalStackLayout>
+        </Border>
+    </Grid>
+            </VerticalStackLayout>
+
+
+            <!-- Subtasks -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Subtasks"
+                        Style="{StaticResource SubheadingStyle}"/>
+
+                <Border Style="{StaticResource CardStyle}"
+                        Padding="8,0">
+                    <Grid ColumnDefinitions="*,Auto"
+                            ColumnSpacing="8">
+                        <Entry Text="{Binding NewSubtaskTitle}"
+                               Placeholder="Add a subtask..."
+                               FontFamily="OpenSansRegular"
+                               FontSize="14"/>
+                        <Button Text="&#xE147;"
+                                Grid.Column="1"
+                                Command="{Binding AddSubtaskCommand}"
+                                TextColor="{x:StaticResource Primary}"
+                                FontFamily="MaterialOutlined" 
+                                BackgroundColor="Transparent"
+                                FontSize="24"
+                                Padding="0,0"
+                                Margin="0,1,5,0"/>
+                    </Grid>
+                </Border>
+
+                <CollectionView ItemsSource="{Binding Subtasks}"
+                                SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="m:SubtaskItem">
+                            <Border Style="{StaticResource CardStyle}"
+                                    Padding="8"
+                                    Margin="0,6,0,0">
+                                <Grid ColumnDefinitions="Auto,*,Auto"
+                                        ColumnSpacing="10"
+                                        VerticalOptions="Start"
+                                        RowDefinitions="Auto">
+                                    <CheckBox IsChecked="{Binding IsCompleted}"
+                                              VerticalOptions="Start"/>
+
+                                    <Editor Grid.Column="1"
+                                            Text="{Binding Title}"
+                                            AutoSize="TextChanges"
+                                            BackgroundColor="Transparent"
+                                            FontFamily="OpenSansRegular"
+                                            FontSize="14"
+                                            Placeholder="Subtask title"
+                                            HorizontalTextAlignment="Start"
+                                            VerticalTextAlignment="Start"/>
+
+                                    <Button Grid.Column="2"
+                                            Text="&#xE872;"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteSubtaskCommand}"
+                                            CommandParameter="{Binding .}"
+                                            Style="{StaticResource SecondaryButtonStyle}"
+                                            Padding="0"
+                                            TextColor="Red"
+                                            FontFamily="MaterialOutlined"
+                                            VerticalOptions="Center"
+                                            FontSize="24"
+                                            Margin="0,1,5,0"
+                                            BackgroundColor="Transparent"/>
+                                </Grid>
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleSubtaskCompletedCommand}"
+                                        CommandParameter="{Binding}"/>
+                                </Border.GestureRecognizers>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+            <!-- Save Button -->
+            <Border Margin="5">
+
+                <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                    <Label Text="&#xE2C3;" FontFamily="MaterialOutlined" FontSize="24"
+                           TextColor="#2E7D32" FontAttributes="Bold"/>
+                    <Label Text="Save Task"
+           HorizontalOptions="Center"
+           FontSize="16"
+           VerticalOptions="Center"
+                           FontAttributes="Bold"
+           FontFamily="OpenSansSemibold"
+           TextColor="#2E7D32"/>
+                </HorizontalStackLayout>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding SaveCommand}" />
+                </Border.GestureRecognizers>
+            </Border> 
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+

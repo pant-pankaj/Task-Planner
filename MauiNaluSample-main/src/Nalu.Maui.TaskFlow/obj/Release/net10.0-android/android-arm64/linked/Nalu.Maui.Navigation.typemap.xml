@@ -1,0 +1,11 @@
+<api type="release" assembly-name="Nalu.Maui.Navigation" mvid="8b805c90e11f4fcf8154457fdbca8f25">
+  <module assembly-name="Nalu.Maui.Navigation" mvid="8b805c90e11f4fcf8154457fdbca8f25" mvid-bytes="kFyAix/hz0+BVEV/28qPJQ==">
+    <types-scratch>
+      <entry key="crc6405d3442bc172c5a3/NaluShellItemRenderer" java-name="crc6405d3442bc172c5a3/NaluShellItemRenderer" managed-type-name="Nalu.NaluShellItemRenderer" token="33554524" />
+      <entry key="crc6405d3442bc172c5a3/NaluShellItemRendererNavigationBlurSupportLayout" java-name="crc6405d3442bc172c5a3/NaluShellItemRendererNavigationBlurSupportLayout" managed-type-name="Nalu.NaluShellItemRendererNavigationBlurSupportLayout" token="33554525" />
+      <entry key="crc6405d3442bc172c5a3/NaluShellItemRendererNavigationLayout" java-name="crc6405d3442bc172c5a3/NaluShellItemRendererNavigationLayout" managed-type-name="Nalu.NaluShellItemRendererNavigationLayout" token="33554526" />
+      <entry key="crc6405d3442bc172c5a3/NaluShellItemRendererOuterLayout" java-name="crc6405d3442bc172c5a3/NaluShellItemRendererOuterLayout" managed-type-name="Nalu.NaluShellItemRendererOuterLayout" token="33554527" />
+      <entry key="crc6405d3442bc172c5a3/NaluShellItemRendererTabBarLayout" java-name="crc6405d3442bc172c5a3/NaluShellItemRendererTabBarLayout" managed-type-name="Nalu.NaluShellItemRendererTabBarLayout" token="33554528" />
+    </types-scratch>
+  </module>
+</api>

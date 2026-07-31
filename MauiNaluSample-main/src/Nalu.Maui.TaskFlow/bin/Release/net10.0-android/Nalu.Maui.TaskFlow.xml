@@ -1,0 +1,880 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Nalu.Maui.TaskFlow</name>
+    </assembly>
+    <members>
+        <member name="P:TimeTracker.Controls.RadialProgressPie.Progress">
+            <summary>0..1</summary>
+        </member>
+        <member name="T:TimeTracker.Models.SubtaskItem">
+            <inheritdoc/>
+        </member>
+        <member name="P:TimeTracker.Models.SubtaskItem.IsCompleted">
+            <inheritdoc cref="F:TimeTracker.Models.SubtaskItem._isCompleted"/>
+        </member>
+        <member name="T:TimeTracker.Models.TaskItem">
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:TimeTracker.Models.TaskItem.IsCompleted">
+            <inheritdoc/>
+        </member>
+        <member name="P:TimeTracker.Models.TaskItem.IsExpanded">
+            <inheritdoc/>
+        </member>
+        <member name="F:TimeTracker.Models.TaskItem.toggleExpandCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.Models.TaskItem.ToggleExpandCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.Models.TaskItem.ToggleExpandCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:TimeTracker.Models.TaskItem.ToggleExpand"/>.</summary>
+        </member>
+        <member name="T:TimeTracker.PageModels.DashboardPageModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.TotalTasks">
+            <inheritdoc cref="F:TimeTracker.PageModels.DashboardPageModel._totalTasks"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.CompletedTasks">
+            <inheritdoc cref="F:TimeTracker.PageModels.DashboardPageModel._completedTasks"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.OverdueTasks">
+            <inheritdoc cref="F:TimeTracker.PageModels.DashboardPageModel._overdueTasks"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.HighPriorityTasks">
+            <inheritdoc cref="F:TimeTracker.PageModels.DashboardPageModel._highPriorityTasks"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.CompletionRatio">
+            <inheritdoc cref="F:TimeTracker.PageModels.DashboardPageModel._completionRatio"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.CompletionPercentage">
+            <inheritdoc cref="F:TimeTracker.PageModels.DashboardPageModel._completionPercentage"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.CompletedRatio">
+            <inheritdoc cref="F:TimeTracker.PageModels.DashboardPageModel._completedRatio"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.OverdueRatio">
+            <inheritdoc cref="F:TimeTracker.PageModels.DashboardPageModel._overdueRatio"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.DueSoonRatio">
+            <inheritdoc cref="F:TimeTracker.PageModels.DashboardPageModel._dueSoonRatio"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.HighPriorityRatio">
+            <inheritdoc cref="F:TimeTracker.PageModels.DashboardPageModel._highPriorityRatio"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.RemainingRatio">
+            <inheritdoc cref="F:TimeTracker.PageModels.DashboardPageModel._remainingRatio"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.LastUpdatedText">
+            <inheritdoc cref="F:TimeTracker.PageModels.DashboardPageModel._lastUpdatedText"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.DueSoonTasks">
+            <inheritdoc cref="F:TimeTracker.PageModels.DashboardPageModel._dueSoonTasks"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.LastCreatedTaskText">
+            <inheritdoc cref="F:TimeTracker.PageModels.DashboardPageModel._lastCreatedTaskText"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.LastCompletedTaskText">
+            <inheritdoc cref="F:TimeTracker.PageModels.DashboardPageModel._lastCompletedTaskText"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.IsEmptyState">
+            <inheritdoc cref="F:TimeTracker.PageModels.DashboardPageModel._isEmptyState"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.IsNotEmptyState">
+            <inheritdoc cref="F:TimeTracker.PageModels.DashboardPageModel._isNotEmptyState"/>
+        </member>
+        <member name="F:TimeTracker.PageModels.DashboardPageModel.goToAllTasksCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.DashboardPageModel.GoToAllTasksCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.GoToAllTasksCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.DashboardPageModel.GoToAllTasksAsync"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.DashboardPageModel.goToOverdueCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.DashboardPageModel.GoToOverdueCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.GoToOverdueCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.DashboardPageModel.GoToOverdueAsync"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.DashboardPageModel.goToHighPriorityCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.DashboardPageModel.GoToHighPriorityCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.GoToHighPriorityCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.DashboardPageModel.GoToHighPriorityAsync"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.DashboardPageModel.goToNewTaskCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.DashboardPageModel.GoToNewTaskCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.GoToNewTaskCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.DashboardPageModel.GoToNewTaskAsync"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.DashboardPageModel.goToDueSoonCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.DashboardPageModel.GoToDueSoonCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.GoToDueSoonCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.DashboardPageModel.GoToDueSoonAsync"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.DashboardPageModel.goToCompletedCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.DashboardPageModel.GoToCompletedCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.GoToCompletedCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.DashboardPageModel.GoToCompletedAsync"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.DashboardPageModel.goToRecentActivityCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.DashboardPageModel.GoToRecentActivityCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.GoToRecentActivityCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.DashboardPageModel.GoToRecentActivityAsync"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.DashboardPageModel.goToTimeLogCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.DashboardPageModel.GoToTimeLogCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.GoToTimeLogCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.DashboardPageModel.GoToTimeLogAsync"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.DashboardPageModel.refreshCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.DashboardPageModel.RefreshCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.DashboardPageModel.RefreshCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.DashboardPageModel.RefreshAsync"/>.</summary>
+        </member>
+        <member name="T:TimeTracker.PageModels.TagChip">
+            <inheritdoc/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TagChip.IsSelected">
+            <inheritdoc cref="F:TimeTracker.PageModels.TagChip._isSelected"/>
+        </member>
+        <member name="T:TimeTracker.PageModels.SettingsPageModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:TimeTracker.PageModels.SettingsPageModel.IsDarkMode">
+            <inheritdoc cref="F:TimeTracker.PageModels.SettingsPageModel._isDarkMode"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.SettingsPageModel.ShowAbout">
+            <inheritdoc cref="F:TimeTracker.PageModels.SettingsPageModel._showAbout"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.SettingsPageModel.ShowStarted">
+            <inheritdoc cref="F:TimeTracker.PageModels.SettingsPageModel._showStarted"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.SettingsPageModel.ShowFAQ">
+            <inheritdoc cref="F:TimeTracker.PageModels.SettingsPageModel._showFAQ"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.SettingsPageModel.ShowPrivacy">
+            <inheritdoc cref="F:TimeTracker.PageModels.SettingsPageModel._showPrivacy"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.SettingsPageModel.ShowHelp">
+            <inheritdoc cref="F:TimeTracker.PageModels.SettingsPageModel._showHelp"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.SettingsPageModel.AppVersion">
+            <inheritdoc cref="F:TimeTracker.PageModels.SettingsPageModel._appVersion"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.SettingsPageModel.TagMatchMode">
+            <inheritdoc cref="F:TimeTracker.PageModels.SettingsPageModel._tagMatchMode"/>
+        </member>
+        <member name="M:TimeTracker.PageModels.SettingsPageModel.OnIsDarkModeChanged(System.Boolean)">
+            <summary>Executes the logic for when <see cref="P:TimeTracker.PageModels.SettingsPageModel.IsDarkMode"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:TimeTracker.PageModels.SettingsPageModel.IsDarkMode"/> is changed.</remarks>
+        </member>
+        <member name="F:TimeTracker.PageModels.SettingsPageModel.toggleTagCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.SettingsPageModel.ToggleTagCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.SettingsPageModel.ToggleTagCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:TimeTracker.PageModels.SettingsPageModel.ToggleTag(TimeTracker.PageModels.TagChip)"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.SettingsPageModel.setTagMatchModeCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.SettingsPageModel.SetTagMatchModeCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.SettingsPageModel.SetTagMatchModeCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:TimeTracker.PageModels.SettingsPageModel.SetTagMatchMode(System.String)"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.SettingsPageModel.toggleAboutCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.SettingsPageModel.ToggleAboutCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.SettingsPageModel.ToggleAboutCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.SettingsPageModel.ToggleAbout"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.SettingsPageModel.toggleStartCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.SettingsPageModel.ToggleStartCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.SettingsPageModel.ToggleStartCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.SettingsPageModel.ToggleStart"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.SettingsPageModel.toggleFAQCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.SettingsPageModel.ToggleFAQCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.SettingsPageModel.ToggleFAQCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.SettingsPageModel.ToggleFAQ"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.SettingsPageModel.togglePrivacyCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.SettingsPageModel.TogglePrivacyCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.SettingsPageModel.TogglePrivacyCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.SettingsPageModel.TogglePrivacy"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.SettingsPageModel.toggleHelpCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.SettingsPageModel.ToggleHelpCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.SettingsPageModel.ToggleHelpCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.SettingsPageModel.ToggleHelp"/>.</summary>
+        </member>
+        <member name="T:TimeTracker.PageModels.TaskEditorPageModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.PageTitle">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskEditorPageModel._pageTitle"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.IsNewTask">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskEditorPageModel._isNewTask"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.TaskEditorSearchText">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskEditorPageModel._taskEditorSearchText"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.Title">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskEditorPageModel._title"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.Description">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskEditorPageModel._description"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.SelectedPriorityIndex">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskEditorPageModel._selectedPriorityIndex"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.DueDate">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskEditorPageModel._dueDate"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.TagsText">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskEditorPageModel._tagsText"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.EstimatedDuration">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskEditorPageModel._estimatedDuration"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.ActualDuration">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskEditorPageModel._actualDuration"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.EstimatedDurationTime">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskEditorPageModel._estimatedDurationTime"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.ActualDurationTime">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskEditorPageModel._actualDurationTime"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.Category">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskEditorPageModel._category"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.SelectedStatusIndex">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskEditorPageModel._selectedStatusIndex"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.TagsInputText">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskEditorPageModel._tagsInputText"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.NewSubtaskTitle">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskEditorPageModel._newSubtaskTitle"/>
+        </member>
+        <member name="M:TimeTracker.PageModels.TaskEditorPageModel.OnTitleChanged(System.String)">
+            <summary>Executes the logic for when <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.Title"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.Title"/> is changed.</remarks>
+        </member>
+        <member name="M:TimeTracker.PageModels.TaskEditorPageModel.OnDescriptionChanged(System.String)">
+            <summary>Executes the logic for when <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.Description"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.Description"/> is changed.</remarks>
+        </member>
+        <member name="M:TimeTracker.PageModels.TaskEditorPageModel.OnSelectedPriorityIndexChanged(System.Int32)">
+            <summary>Executes the logic for when <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.SelectedPriorityIndex"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.SelectedPriorityIndex"/> is changed.</remarks>
+        </member>
+        <member name="M:TimeTracker.PageModels.TaskEditorPageModel.OnDueDateChanged(System.DateTime)">
+            <summary>Executes the logic for when <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.DueDate"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.DueDate"/> is changed.</remarks>
+        </member>
+        <member name="M:TimeTracker.PageModels.TaskEditorPageModel.OnTagsTextChanged(System.String)">
+            <summary>Executes the logic for when <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.TagsText"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.TagsText"/> is changed.</remarks>
+        </member>
+        <member name="M:TimeTracker.PageModels.TaskEditorPageModel.OnEstimatedDurationChanged(System.TimeSpan)">
+            <summary>Executes the logic for when <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.EstimatedDuration"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.EstimatedDuration"/> is changed.</remarks>
+        </member>
+        <member name="M:TimeTracker.PageModels.TaskEditorPageModel.OnActualDurationChanged(System.TimeSpan)">
+            <summary>Executes the logic for when <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.ActualDuration"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.ActualDuration"/> is changed.</remarks>
+        </member>
+        <member name="M:TimeTracker.PageModels.TaskEditorPageModel.OnEstimatedDurationTimeChanged(System.TimeSpan)">
+            <summary>Executes the logic for when <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.EstimatedDurationTime"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.EstimatedDurationTime"/> is changed.</remarks>
+        </member>
+        <member name="M:TimeTracker.PageModels.TaskEditorPageModel.OnActualDurationTimeChanged(System.TimeSpan)">
+            <summary>Executes the logic for when <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.ActualDurationTime"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.ActualDurationTime"/> is changed.</remarks>
+        </member>
+        <member name="M:TimeTracker.PageModels.TaskEditorPageModel.OnCategoryChanged(System.String)">
+            <summary>Executes the logic for when <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.Category"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.Category"/> is changed.</remarks>
+        </member>
+        <member name="M:TimeTracker.PageModels.TaskEditorPageModel.OnSelectedStatusIndexChanged(System.Int32)">
+            <summary>Executes the logic for when <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.SelectedStatusIndex"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.SelectedStatusIndex"/> is changed.</remarks>
+        </member>
+        <member name="M:TimeTracker.PageModels.TaskEditorPageModel.OnTagsInputTextChanged(System.String)">
+            <summary>Executes the logic for when <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.TagsInputText"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.TagsInputText"/> is changed.</remarks>
+        </member>
+        <member name="M:TimeTracker.PageModels.TaskEditorPageModel.OnNewSubtaskTitleChanged(System.String)">
+            <summary>Executes the logic for when <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.NewSubtaskTitle"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.NewSubtaskTitle"/> is changed.</remarks>
+        </member>
+        <member name="F:TimeTracker.PageModels.TaskEditorPageModel.selectPriorityCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.SelectPriorityCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.SelectPriorityCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:TimeTracker.PageModels.TaskEditorPageModel.SelectPriority(System.String)"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.TaskEditorPageModel.selectStatusCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.SelectStatusCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.SelectStatusCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:TimeTracker.PageModels.TaskEditorPageModel.SelectStatus(System.String)"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.TaskEditorPageModel.selectTagSuggestionCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.SelectTagSuggestionCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.SelectTagSuggestionCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:TimeTracker.PageModels.TaskEditorPageModel.SelectTagSuggestion(System.String)"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.TaskEditorPageModel.addTagFromInputCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.AddTagFromInputCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.AddTagFromInputCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.TaskEditorPageModel.AddTagFromInput"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.TaskEditorPageModel.removeTagCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.RemoveTagCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.RemoveTagCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:TimeTracker.PageModels.TaskEditorPageModel.RemoveTag(System.String)"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.TaskEditorPageModel.addSubtaskCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.AddSubtaskCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.AddSubtaskCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.TaskEditorPageModel.AddSubtask"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.TaskEditorPageModel.toggleSubtaskCompletedCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.ToggleSubtaskCompletedCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.ToggleSubtaskCompletedCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:TimeTracker.PageModels.TaskEditorPageModel.ToggleSubtaskCompleted(TimeTracker.Models.SubtaskItem)"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.TaskEditorPageModel.deleteSubtaskCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.DeleteSubtaskCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.DeleteSubtaskCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:TimeTracker.PageModels.TaskEditorPageModel.DeleteSubtask(TimeTracker.Models.SubtaskItem)"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.TaskEditorPageModel.goToNewTaskCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.GoToNewTaskCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.GoToNewTaskCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.TaskEditorPageModel.GoToNewTask"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.TaskEditorPageModel.goBackCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.GoBackCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.GoBackCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.TaskEditorPageModel.GoBackAsync"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.TaskEditorPageModel.saveCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.TaskEditorPageModel.SaveCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskEditorPageModel.SaveCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.TaskEditorPageModel.SaveAsync"/>.</summary>
+        </member>
+        <member name="T:TimeTracker.PageModels.TaskListPageModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskListPageModel.PageTitle">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskListPageModel._pageTitle"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskListPageModel.SearchText">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskListPageModel._searchText"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskListPageModel.SelectedSortMode">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskListPageModel._selectedSortMode"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskListPageModel.ActiveFilterSummary">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskListPageModel._activeFilterSummary"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskListPageModel.IsRefreshing">
+            <inheritdoc cref="F:TimeTracker.PageModels.TaskListPageModel._isRefreshing"/>
+        </member>
+        <member name="F:TimeTracker.PageModels.TaskListPageModel.refreshCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.TaskListPageModel.RefreshCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskListPageModel.RefreshCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:TimeTracker.PageModels.TaskListPageModel.RefreshAsync(System.Action)"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.TaskListPageModel.setSortModeCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.TaskListPageModel.SetSortModeCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskListPageModel.SetSortModeCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:TimeTracker.PageModels.TaskListPageModel.SetSortMode(TimeTracker.PageModels.TaskListSortMode)"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.TaskListPageModel.editTaskCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.TaskListPageModel.EditTaskCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskListPageModel.EditTaskCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:TimeTracker.PageModels.TaskListPageModel.EditTaskAsync(TimeTracker.Models.TaskItem)"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.TaskListPageModel.addTaskCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.TaskListPageModel.AddTaskCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskListPageModel.AddTaskCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.TaskListPageModel.AddTaskAsync"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.TaskListPageModel.toggleCompleteCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.TaskListPageModel.ToggleCompleteCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.TaskListPageModel.ToggleCompleteCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:TimeTracker.PageModels.TaskListPageModel.ToggleComplete(TimeTracker.Models.TaskItem)"/>.</summary>
+        </member>
+        <member name="T:TimeTracker.PageModels.TimeLogPageModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TimeLogPageModel.IsRunning">
+            <inheritdoc cref="F:TimeTracker.PageModels.TimeLogPageModel._isRunning"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TimeLogPageModel.AvailableTasks">
+            <inheritdoc cref="F:TimeTracker.PageModels.TimeLogPageModel._availableTasks"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TimeLogPageModel.SelectedTask">
+            <inheritdoc cref="F:TimeTracker.PageModels.TimeLogPageModel._selectedTask"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TimeLogPageModel.RecentEntries">
+            <inheritdoc cref="F:TimeTracker.PageModels.TimeLogPageModel._recentEntries"/>
+        </member>
+        <member name="P:TimeTracker.PageModels.TimeLogPageModel.ShowSummary">
+            <inheritdoc cref="F:TimeTracker.PageModels.TimeLogPageModel._showSummary"/>
+        </member>
+        <member name="F:TimeTracker.PageModels.TimeLogPageModel.logTimeCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.TimeLogPageModel.LogTimeCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.TimeLogPageModel.LogTimeCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.TimeLogPageModel.LogTime"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.TimeLogPageModel.togglePlayPauseCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.TimeLogPageModel.TogglePlayPauseCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.TimeLogPageModel.TogglePlayPauseCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PageModels.TimeLogPageModel.TogglePlayPause"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PageModels.TimeLogPageModel.setViewCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PageModels.TimeLogPageModel.SetViewCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PageModels.TimeLogPageModel.SetViewCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:TimeTracker.PageModels.TimeLogPageModel.SetView(System.String)"/>.</summary>
+        </member>
+        <member name="T:TimeTracker.PopupModels.DiscardChangesPopupModel">
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="F:TimeTracker.PopupModels.DiscardChangesPopupModel.discardChangesCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PopupModels.DiscardChangesPopupModel.DiscardChangesCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PopupModels.DiscardChangesPopupModel.DiscardChangesCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PopupModels.DiscardChangesPopupModel.DiscardChangesAsync"/>.</summary>
+        </member>
+        <member name="F:TimeTracker.PopupModels.DiscardChangesPopupModel.keepEditingCommand">
+            <summary>The backing field for <see cref="P:TimeTracker.PopupModels.DiscardChangesPopupModel.KeepEditingCommand"/>.</summary>
+        </member>
+        <member name="P:TimeTracker.PopupModels.DiscardChangesPopupModel.KeepEditingCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:TimeTracker.PopupModels.DiscardChangesPopupModel.KeepEditingAsync"/>.</summary>
+        </member>
+        <member name="M:TimeTracker.Services.TaskService.EnsureInitializedAsync">
+            <summary>
+            Initializes DB + loads tasks/time entries into memory.
+            Safe to call multiple times.
+            </summary>
+        </member>
+        <member name="T:TimeTracker.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsCompleted">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsCompleted" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsExpanded">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsExpanded" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TotalTasks">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TotalTasks" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CompletedTasks">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CompletedTasks" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.OverdueTasks">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "OverdueTasks" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.HighPriorityTasks">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "HighPriorityTasks" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CompletionRatio">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CompletionRatio" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CompletionPercentage">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CompletionPercentage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CompletedRatio">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CompletedRatio" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.OverdueRatio">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "OverdueRatio" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.DueSoonRatio">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "DueSoonRatio" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.HighPriorityRatio">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "HighPriorityRatio" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.RemainingRatio">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "RemainingRatio" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.LastUpdatedText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "LastUpdatedText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.DueSoonTasks">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "DueSoonTasks" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.LastCreatedTaskText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "LastCreatedTaskText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.LastCompletedTaskText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "LastCompletedTaskText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsEmptyState">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsEmptyState" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsNotEmptyState">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsNotEmptyState" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsDarkMode">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsDarkMode" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ShowAbout">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ShowAbout" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ShowStarted">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ShowStarted" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ShowFAQ">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ShowFAQ" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ShowPrivacy">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ShowPrivacy" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ShowHelp">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ShowHelp" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.AppVersion">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "AppVersion" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TagMatchMode">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TagMatchMode" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PageTitle">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PageTitle" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsNewTask">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsNewTask" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TaskEditorSearchText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TaskEditorSearchText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Title">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Title" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Description">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Description" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedPriorityIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedPriorityIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.DueDate">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "DueDate" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TagsText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TagsText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.EstimatedDuration">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "EstimatedDuration" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ActualDuration">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ActualDuration" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.EstimatedDurationTime">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "EstimatedDurationTime" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ActualDurationTime">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ActualDurationTime" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Category">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Category" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedStatusIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedStatusIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TagsInputText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TagsInputText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.NewSubtaskTitle">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "NewSubtaskTitle" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SearchText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SearchText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedSortMode">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedSortMode" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ActiveFilterSummary">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ActiveFilterSummary" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsRefreshing">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsRefreshing" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsRunning">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsRunning" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.AvailableTasks">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "AvailableTasks" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedTask">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedTask" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.RecentEntries">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "RecentEntries" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ShowSummary">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ShowSummary" generated properties.</summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsCompleted">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsCompleted" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsExpanded">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsExpanded" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TotalTasks">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TotalTasks" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CompletedTasks">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CompletedTasks" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.OverdueTasks">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "OverdueTasks" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.HighPriorityTasks">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "HighPriorityTasks" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CompletionRatio">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CompletionRatio" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CompletionPercentage">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CompletionPercentage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CompletedRatio">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CompletedRatio" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.OverdueRatio">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "OverdueRatio" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.DueSoonRatio">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "DueSoonRatio" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.HighPriorityRatio">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "HighPriorityRatio" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.RemainingRatio">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "RemainingRatio" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.LastUpdatedText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "LastUpdatedText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.DueSoonTasks">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "DueSoonTasks" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.LastCreatedTaskText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "LastCreatedTaskText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.LastCompletedTaskText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "LastCompletedTaskText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsEmptyState">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsEmptyState" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsNotEmptyState">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsNotEmptyState" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsDarkMode">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsDarkMode" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ShowAbout">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ShowAbout" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ShowStarted">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ShowStarted" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ShowFAQ">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ShowFAQ" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ShowPrivacy">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ShowPrivacy" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ShowHelp">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ShowHelp" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.AppVersion">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "AppVersion" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TagMatchMode">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TagMatchMode" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PageTitle">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PageTitle" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsNewTask">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsNewTask" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TaskEditorSearchText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TaskEditorSearchText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Title">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Title" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Description">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Description" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedPriorityIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedPriorityIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.DueDate">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "DueDate" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TagsText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TagsText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.EstimatedDuration">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "EstimatedDuration" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ActualDuration">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ActualDuration" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.EstimatedDurationTime">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "EstimatedDurationTime" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ActualDurationTime">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ActualDurationTime" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Category">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Category" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedStatusIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedStatusIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TagsInputText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TagsInputText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.NewSubtaskTitle">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "NewSubtaskTitle" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SearchText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SearchText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedSortMode">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedSortMode" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ActiveFilterSummary">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ActiveFilterSummary" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsRefreshing">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsRefreshing" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsRunning">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsRunning" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.AvailableTasks">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "AvailableTasks" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedTask">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedTask" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.RecentEntries">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "RecentEntries" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ShowSummary">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ShowSummary" generated properties.</summary>
+        </member>
+    </members>
+</doc>

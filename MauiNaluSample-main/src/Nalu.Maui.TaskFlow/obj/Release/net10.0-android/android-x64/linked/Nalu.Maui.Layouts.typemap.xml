@@ -1,0 +1,7 @@
+<api type="release" assembly-name="Nalu.Maui.Layouts" mvid="33033ac54c894f40a2ab2aa2a8025aac">
+  <module assembly-name="Nalu.Maui.Layouts" mvid="33033ac54c894f40a2ab2aa2a8025aac" mvid-bytes="xToDM4lMQE+iqyqiqAJarA==">
+    <types-scratch>
+      <entry key="crc646c15a5cc8491a09d/ClippableContentViewGroup" java-name="crc646c15a5cc8491a09d/ClippableContentViewGroup" managed-type-name="Nalu.ClippableContentViewGroup" token="33554436" />
+    </types-scratch>
+  </module>
+</api>
