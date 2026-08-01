@@ -10,8 +10,8 @@
         <Nullable>enable</Nullable>
         <UseMaui>true</UseMaui>
 		<MSBuildTaskHost>false</MSBuildTaskHost>
-        <ApplicationTitle>Time Tracker</ApplicationTitle>
-        <ApplicationId>com.timetrackerdanilla.app</ApplicationId>
+        <ApplicationTitle>Task Planner</ApplicationTitle>
+        <ApplicationId>com.taskplannerdanilla.app</ApplicationId>
         <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
         <ApplicationVersion>1</ApplicationVersion>
 
@@ -38,7 +38,7 @@
       <AndroidPackageFormat>apk</AndroidPackageFormat>
       <AndroidUseAapt2>True</AndroidUseAapt2>
       <AndroidCreatePackagePerAbi>False</AndroidCreatePackagePerAbi>
-      <AndroidKeyStore>False</AndroidKeyStore>
+      <AndroidKeyStore>True</AndroidKeyStore>
       <AndroidLinkTool>r8</AndroidLinkTool>
     </PropertyGroup>
 
@@ -46,7 +46,7 @@
       <AndroidUseAapt2>True</AndroidUseAapt2>
       <AndroidCreatePackagePerAbi>False</AndroidCreatePackagePerAbi>
       <AndroidPackageFormat>apk</AndroidPackageFormat>
-      <AndroidKeyStore>False</AndroidKeyStore>
+      <AndroidKeyStore>True</AndroidKeyStore>
     </PropertyGroup>
 
     <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
@@ -56,7 +56,7 @@
     <ItemGroup>
         <MauiIcon Include="Resources\AppIcon\timetrackericon.png" Color="#3e30be" />
         <!--<MauiIcon Include="Resources\AppIcon\timetrackericon.png" />-->
-        <MauiSplashScreen Include="Resources\Splash\timetrackersplash.png" Color="#3026ac" BaseSize="128,128" />
+        <MauiSplashScreen Include="Resources\Splash\timetrackersplash.png" Color="#3026ac" />
         <!--<MauiSplashScreen Include="Resources\Splash\timetrackersplash.png" />-->
         <MauiImage Include="Resources\Images\*" />
         <MauiFont Include="Resources\Fonts\*" />
