@@ -9,6 +9,9 @@ on:
 jobs:
   build-android:
     runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: MauiNaluSample-main/src/Nalu.Maui.TaskFlow
     
     steps:
     - name: Checkout Code
@@ -47,4 +50,4 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: Signed-APK
-        path: bin/Release/net10.0-android/*.apk
+        path: MauiNaluSample-main/src/Nalu.Maui.TaskFlow/bin/Release/net10.0-android/*.apk
