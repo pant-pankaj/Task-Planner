@@ -9,7 +9,7 @@ namespace TimeTracker.PageModels;
 public partial class DashboardPageModel
 {
     // TODO: place-holders removed; UX properties live in DashboardPageModel.UX.cs.
-
+    // Cover in future Scope
 
 }
 

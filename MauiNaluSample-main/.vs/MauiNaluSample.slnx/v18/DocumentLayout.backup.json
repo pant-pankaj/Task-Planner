@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{349A101D-15D9-4584-EE46-EADEA16B0BC6}|src\\Nalu.Maui.TaskFlow\\Nalu.Maui.TaskFlow.csproj|d:\\mauinalusample-main\\mauinalusample-main\\src\\nalu.maui.taskflow\\mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{349A101D-15D9-4584-EE46-EADEA16B0BC6}|src\\Nalu.Maui.TaskFlow\\Nalu.Maui.TaskFlow.csproj|solutionrelative:src\\nalu.maui.taskflow\\mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{349A101D-15D9-4584-EE46-EADEA16B0BC6}|src\\Nalu.Maui.TaskFlow\\Nalu.Maui.TaskFlow.csproj|d:\\mauinalusample-main\\mauinalusample-main\\src\\nalu.maui.taskflow\\pagemodels\\dashboardpagemodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{349A101D-15D9-4584-EE46-EADEA16B0BC6}|src\\Nalu.Maui.TaskFlow\\Nalu.Maui.TaskFlow.csproj|solutionrelative:src\\nalu.maui.taskflow\\pagemodels\\dashboardpagemodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -63,10 +67,6 @@
       "RelativeMoniker": "D:0:0:{349A101D-15D9-4584-EE46-EADEA16B0BC6}|src\\Nalu.Maui.TaskFlow\\Nalu.Maui.TaskFlow.csproj|solutionrelative:src\\nalu.maui.taskflow\\pages\\dashboardpage.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{349A101D-15D9-4584-EE46-EADEA16B0BC6}|src\\Nalu.Maui.TaskFlow\\Nalu.Maui.TaskFlow.csproj|d:\\mauinalusample-main\\mauinalusample-main\\src\\nalu.maui.taskflow\\mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{349A101D-15D9-4584-EE46-EADEA16B0BC6}|src\\Nalu.Maui.TaskFlow\\Nalu.Maui.TaskFlow.csproj|solutionrelative:src\\nalu.maui.taskflow\\mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\dotnet\\sdk\\10.0.300\\Sdks\\Microsoft.NET.Sdk\\targets\\Microsoft.PackageDependencyResolution.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     },
     {
@@ -109,19 +109,7 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "MainActivity.cs",
-              "DocumentMoniker": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\Platforms\\Android\\MainActivity.cs",
-              "RelativeDocumentMoniker": "src\\Nalu.Maui.TaskFlow\\Platforms\\Android\\MainActivity.cs",
-              "ToolTip": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\Platforms\\Android\\MainActivity.cs",
-              "RelativeToolTip": "src\\Nalu.Maui.TaskFlow\\Platforms\\Android\\MainActivity.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-08T15:23:50.275Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "MainApplication.cs",
               "DocumentMoniker": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\Platforms\\Android\\MainApplication.cs",
               "RelativeDocumentMoniker": "src\\Nalu.Maui.TaskFlow\\Platforms\\Android\\MainApplication.cs",
@@ -133,7 +121,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "WebAuthenticatorCallbackActivity.cs",
               "DocumentMoniker": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\Platforms\\Android\\WebAuthenticatorCallbackActivity.cs",
               "RelativeDocumentMoniker": "src\\Nalu.Maui.TaskFlow\\Platforms\\Android\\WebAuthenticatorCallbackActivity.cs",
@@ -141,12 +129,11 @@
               "RelativeToolTip": "src\\Nalu.Maui.TaskFlow\\Platforms\\Android\\WebAuthenticatorCallbackActivity.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-08T12:02:40.569Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-08T12:02:40.569Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "AndroidManifest.xml",
               "DocumentMoniker": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\Platforms\\Android\\AndroidManifest.xml",
               "RelativeDocumentMoniker": "src\\Nalu.Maui.TaskFlow\\Platforms\\Android\\AndroidManifest.xml",
@@ -158,7 +145,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "strings.xml",
               "DocumentMoniker": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\Platforms\\Android\\Resources\\values\\strings.xml",
               "RelativeDocumentMoniker": "src\\Nalu.Maui.TaskFlow\\Platforms\\Android\\Resources\\values\\strings.xml",
@@ -170,7 +157,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "TaskEditorPageModel.cs",
               "DocumentMoniker": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\PageModels\\TaskEditorPageModel.cs",
               "RelativeDocumentMoniker": "src\\Nalu.Maui.TaskFlow\\PageModels\\TaskEditorPageModel.cs",
@@ -206,7 +193,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "Nalu.Maui.TaskFlow.csproj",
               "DocumentMoniker": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\Nalu.Maui.TaskFlow.csproj",
               "RelativeDocumentMoniker": "src\\Nalu.Maui.TaskFlow\\Nalu.Maui.TaskFlow.csproj",
@@ -218,20 +205,45 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "DashboardPageModel.cs",
               "DocumentMoniker": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\PageModels\\DashboardPageModel.cs",
               "RelativeDocumentMoniker": "src\\Nalu.Maui.TaskFlow\\PageModels\\DashboardPageModel.cs",
-              "ToolTip": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\PageModels\\DashboardPageModel.cs",
-              "RelativeToolTip": "src\\Nalu.Maui.TaskFlow\\PageModels\\DashboardPageModel.cs",
-              "ViewState": "AgIAAMQAAAAAAAAAAAAhwNEAAAA3AAAAAAAAAA==",
+              "ToolTip": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\PageModels\\DashboardPageModel.cs*",
+              "RelativeToolTip": "src\\Nalu.Maui.TaskFlow\\PageModels\\DashboardPageModel.cs*",
+              "ViewState": "AgIAAMQAAAAAAAAAAAAhwOEAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-02T15:47:45.909Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 0,
+              "Title": "MauiProgram.cs",
+              "DocumentMoniker": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\MauiProgram.cs",
+              "RelativeDocumentMoniker": "src\\Nalu.Maui.TaskFlow\\MauiProgram.cs",
+              "ToolTip": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\MauiProgram.cs",
+              "RelativeToolTip": "src\\Nalu.Maui.TaskFlow\\MauiProgram.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-01T16:14:19.203Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "MainActivity.cs",
+              "DocumentMoniker": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\Platforms\\Android\\MainActivity.cs",
+              "RelativeDocumentMoniker": "src\\Nalu.Maui.TaskFlow\\Platforms\\Android\\MainActivity.cs",
+              "ToolTip": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\Platforms\\Android\\MainActivity.cs",
+              "RelativeToolTip": "src\\Nalu.Maui.TaskFlow\\Platforms\\Android\\MainActivity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-08T15:23:50.275Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
               "Title": "TaskListPage.xaml.cs",
               "DocumentMoniker": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\Pages\\TaskListPage.xaml.cs",
               "RelativeDocumentMoniker": "src\\Nalu.Maui.TaskFlow\\Pages\\TaskListPage.xaml.cs",
@@ -265,7 +277,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "DashboardLoadingPage.xaml",
               "DocumentMoniker": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\Pages\\DashboardLoadingPage.xaml",
               "RelativeDocumentMoniker": "src\\Nalu.Maui.TaskFlow\\Pages\\DashboardLoadingPage.xaml",
@@ -277,7 +289,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "DashboardPage.xaml",
               "DocumentMoniker": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\Pages\\DashboardPage.xaml",
               "RelativeDocumentMoniker": "src\\Nalu.Maui.TaskFlow\\Pages\\DashboardPage.xaml",
@@ -289,7 +301,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "DashboardPage.ux.xml",
               "DocumentMoniker": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\Pages\\DashboardPage.ux.xml",
               "RelativeDocumentMoniker": "src\\Nalu.Maui.TaskFlow\\Pages\\DashboardPage.ux.xml",
@@ -313,7 +325,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "TaskListPageModel.cs",
               "DocumentMoniker": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\PageModels\\TaskListPageModel.cs",
               "RelativeDocumentMoniker": "src\\Nalu.Maui.TaskFlow\\PageModels\\TaskListPageModel.cs",
@@ -349,7 +361,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 15,
               "Title": "DashboardPage.xaml.cs",
               "DocumentMoniker": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\Pages\\DashboardPage.xaml.cs",
               "RelativeDocumentMoniker": "src\\Nalu.Maui.TaskFlow\\Pages\\DashboardPage.xaml.cs",
@@ -361,7 +373,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "TimeLogPageModel.cs",
               "DocumentMoniker": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\PageModels\\TimeLogPageModel.cs",
               "RelativeDocumentMoniker": "src\\Nalu.Maui.TaskFlow\\PageModels\\TimeLogPageModel.cs",
@@ -382,18 +394,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
               "WhenOpened": "2026-07-02T15:42:05.582Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "MauiProgram.cs",
-              "DocumentMoniker": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\MauiProgram.cs",
-              "RelativeDocumentMoniker": "src\\Nalu.Maui.TaskFlow\\MauiProgram.cs",
-              "ToolTip": "D:\\MauiNaluSample-main\\MauiNaluSample-main\\src\\Nalu.Maui.TaskFlow\\MauiProgram.cs",
-              "RelativeToolTip": "src\\Nalu.Maui.TaskFlow\\MauiProgram.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAUwBwAAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-01T16:14:19.203Z"
             }
           ]
         }
