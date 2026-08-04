@@ -50,7 +50,7 @@ jobs:
       shell: powershell
 
     # ============================================================
-    # NEW STEP: Manually zipalign the APK
+    # CORRECTED: Manually zipalign the SIGNED APK
     # ============================================================
     - name: Manually zipalign APK
       run: |
@@ -71,7 +71,9 @@ jobs:
         
         # Define APK paths
         $APK_DIR = "bin\Release\net10.0-android"
-        $INPUT_APK = "$APK_DIR\com.taskplannerdanilla.app.apk"
+        
+        # ✅ CORRECT: Use the SIGNED APK as input
+        $INPUT_APK = "$APK_DIR\com.taskplannerdanilla.app-Signed.apk"
         $OUTPUT_APK = "$APK_DIR\com.taskplannerdanilla.app-aligned.apk"
         $FINAL_APK = "$APK_DIR\com.taskplannerdanilla.app-Signed.apk"
         
@@ -81,8 +83,8 @@ jobs:
           exit 1
         }
         
-        # Run zipalign
-        Write-Host "Running zipalign..."
+        # Run zipalign on the SIGNED APK
+        Write-Host "Running zipalign on signed APK..."
         & $ZIPALIGN -v -p 4 $INPUT_APK $OUTPUT_APK
         
         if ($LASTEXITCODE -ne 0) {
@@ -93,7 +95,7 @@ jobs:
         # Replace the old APK with the aligned one
         Move-Item -Force $OUTPUT_APK $FINAL_APK
         
-        Write-Host "Successfully aligned APK: $FINAL_APK"
+        Write-Host "Successfully aligned signed APK: $FINAL_APK"
       shell: powershell
 
     - name: Upload APK as Artifact (for the deploy job)
