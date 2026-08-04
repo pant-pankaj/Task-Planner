@@ -1,4 +1,4 @@
-name: .NET MAUI Android Build & Deploy
+name: .NET MAUI Android Build & Deploy to Firebase
 
 on:
   push:
@@ -70,6 +70,9 @@ jobs:
         name: signed-apk
         path: ./apk
 
+    - name: List downloaded files (for debugging)
+      run: ls -la ./apk
+
     - name: Decode Firebase Service Account
       run: |
         echo "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}" > firebase.json.b64
@@ -81,4 +84,4 @@ jobs:
         appId: ${{ secrets.FIREBASE_APP_ID }}
         serviceCredentialsFile: firebase.json
         groups: testers
-        file: ./apk/*.apk
+        file: ./apk/com.taskplannerdanilla.app.apk
