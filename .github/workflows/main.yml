@@ -46,7 +46,23 @@ jobs:
           -p:AndroidSigningKeyPass=${{ secrets.KEY_PASSWORD }}
       shell: powershell
 
-    - name: Upload APK Artifact
+    # NEW: Decode the Firebase Service Account JSON from Secret
+    - name: Decode Firebase Service Account
+      run: |
+        echo "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}" > firebase.json.b64
+        certutil -decode firebase.json.b64 firebase.json
+      shell: powershell
+
+    # NEW: Upload APK to Firebase App Distribution
+    - name: Upload to Firebase App Distribution
+      uses: wzieba/Firebase-Distribution-Github-Action@v1
+      with:
+        appId: ${{ secrets.FIREBASE_APP_ID }}
+        serviceCredentialsFile: MauiNaluSample-main/src/Nalu.Maui.TaskFlow/firebase.json
+        groups: testers
+        file: MauiNaluSample-main/src/Nalu.Maui.TaskFlow/bin/Release/net10.0-android/*.apk
+
+    - name: Upload APK Artifact (GitHub Download)
       uses: actions/upload-artifact@v4
       with:
         name: Signed-APK
