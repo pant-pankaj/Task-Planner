@@ -1,4 +1,4 @@
-name: .NET MAUI Android Build & Sign
+name: .NET MAUI Android Build & Deploy
 
 on:
   push:
@@ -7,7 +7,10 @@ on:
     branches: [ main ]
 
 jobs:
-  build-android:
+  # ============================================================
+  # JOB 1: BUILD (Runs on Windows)
+  # ============================================================
+  build:
     runs-on: windows-latest
     defaults:
       run:
@@ -46,24 +49,36 @@ jobs:
           -p:AndroidSigningKeyPass=${{ secrets.KEY_PASSWORD }}
       shell: powershell
 
-    # NEW: Decode the Firebase Service Account JSON from Secret
+    - name: Upload APK as Artifact (for the deploy job)
+      uses: actions/upload-artifact@v4
+      with:
+        name: signed-apk
+        path: MauiNaluSample-main/src/Nalu.Maui.TaskFlow/bin/Release/net10.0-android/*.apk
+
+  # ============================================================
+  # JOB 2: DEPLOY TO FIREBASE (Runs on Linux)
+  # ============================================================
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - name: Download APK from build job
+      uses: actions/download-artifact@v4
+      with:
+        name: signed-apk
+        path: ./apk
+
     - name: Decode Firebase Service Account
       run: |
         echo "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}" > firebase.json.b64
-        certutil -decode firebase.json.b64 firebase.json
-      shell: powershell
+        base64 -d firebase.json.b64 > firebase.json
 
-    # NEW: Upload APK to Firebase App Distribution
     - name: Upload to Firebase App Distribution
       uses: wzieba/Firebase-Distribution-Github-Action@v1
       with:
         appId: ${{ secrets.FIREBASE_APP_ID }}
-        serviceCredentialsFile: MauiNaluSample-main/src/Nalu.Maui.TaskFlow/firebase.json
+        serviceCredentialsFile: firebase.json
         groups: testers
-        file: MauiNaluSample-main/src/Nalu.Maui.TaskFlow/bin/Release/net10.0-android/*.apk
-
-    - name: Upload APK Artifact (GitHub Download)
-      uses: actions/upload-artifact@v4
-      with:
-        name: Signed-APK
-        path: MauiNaluSample-main/src/Nalu.Maui.TaskFlow/bin/Release/net10.0-android/*.apk
+        file: ./apk/*.apk
