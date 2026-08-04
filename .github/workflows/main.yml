@@ -46,8 +46,54 @@ jobs:
           -p:AndroidSigningKeyStore=./keystore.keystore `
           -p:AndroidSigningStorePass=${{ secrets.KEYSTORE_PASSWORD }} `
           -p:AndroidSigningKeyAlias=${{ secrets.KEY_ALIAS }} `
-          -p:AndroidSigningKeyPass=${{ secrets.KEY_PASSWORD }} `
-          -p:AndroidZipAlign=true   
+          -p:AndroidSigningKeyPass=${{ secrets.KEY_PASSWORD }}
+      shell: powershell
+
+    # ============================================================
+    # NEW STEP: Manually zipalign the APK
+    # ============================================================
+    - name: Manually zipalign APK
+      run: |
+        # Find zipalign.exe in Android SDK
+        $ANDROID_HOME = $env:ANDROID_HOME
+        if (-not $ANDROID_HOME) {
+          $ANDROID_HOME = "C:\Users\runneradmin\AppData\Local\Android\Sdk"
+        }
+        
+        $ZIPALIGN = Get-ChildItem -Path "$ANDROID_HOME\build-tools" -Filter "zipalign.exe" -Recurse | Select-Object -First 1 -ExpandProperty FullName
+        
+        if (-not $ZIPALIGN) {
+          Write-Host "ERROR: zipalign.exe not found!"
+          exit 1
+        }
+        
+        Write-Host "Found zipalign at: $ZIPALIGN"
+        
+        # Define APK paths
+        $APK_DIR = "bin\Release\net10.0-android"
+        $INPUT_APK = "$APK_DIR\com.taskplannerdanilla.app.apk"
+        $OUTPUT_APK = "$APK_DIR\com.taskplannerdanilla.app-aligned.apk"
+        $FINAL_APK = "$APK_DIR\com.taskplannerdanilla.app-Signed.apk"
+        
+        # Check if input APK exists
+        if (-not (Test-Path $INPUT_APK)) {
+          Write-Host "ERROR: Input APK not found at $INPUT_APK"
+          exit 1
+        }
+        
+        # Run zipalign
+        Write-Host "Running zipalign..."
+        & $ZIPALIGN -v -p 4 $INPUT_APK $OUTPUT_APK
+        
+        if ($LASTEXITCODE -ne 0) {
+          Write-Host "ERROR: zipalign failed with exit code $LASTEXITCODE"
+          exit 1
+        }
+        
+        # Replace the old APK with the aligned one
+        Move-Item -Force $OUTPUT_APK $FINAL_APK
+        
+        Write-Host "Successfully aligned APK: $FINAL_APK"
       shell: powershell
 
     - name: Upload APK as Artifact (for the deploy job)
@@ -85,4 +131,4 @@ jobs:
         appId: ${{ secrets.FIREBASE_APP_ID }}
         serviceCredentialsFile: firebase.json
         groups: testers
-        file: ./apk/com.taskplannerdanilla.app.apk
+        file: ./apk/com.taskplannerdanilla.app-Signed.apk
