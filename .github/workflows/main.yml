@@ -46,7 +46,8 @@ jobs:
           -p:AndroidSigningKeyStore=./keystore.keystore `
           -p:AndroidSigningStorePass=${{ secrets.KEYSTORE_PASSWORD }} `
           -p:AndroidSigningKeyAlias=${{ secrets.KEY_ALIAS }} `
-          -p:AndroidSigningKeyPass=${{ secrets.KEY_PASSWORD }}
+          -p:AndroidSigningKeyPass=${{ secrets.KEY_PASSWORD }} `
+          -p:AndroidZipAlign=true   
       shell: powershell
 
     - name: Upload APK as Artifact (for the deploy job)
