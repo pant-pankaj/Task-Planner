@@ -56,7 +56,7 @@ jobs:
         path: MauiNaluSample-main/src/Nalu.Maui.TaskFlow/bin/Release/net10.0-android/*.aab
 
   # ============================================================
-  # JOB 2: DEPLOY TO FIREBASE (Fixed file name)
+  # JOB 2: DEPLOY TO FIREBASE
   # ============================================================
   deploy-firebase:
     needs: build
@@ -84,11 +84,11 @@ jobs:
         appId: ${{ secrets.FIREBASE_APP_ID }}
         serviceCredentialsFile: firebase.json
         groups: testers
-        # ✅ FIXED: Use the correct package name
-        file: ./aab/com.taskplannerdanilla.app-Signed.aab
+        # ✅ USE WILDCARD
+        file: ./aab/*.aab
 
   # ============================================================
-  # JOB 3: DEPLOY TO GOOGLE PLAY STORE (Fixed action)
+  # JOB 3: DEPLOY TO GOOGLE PLAY STORE
   # ============================================================
   deploy-playstore:
     needs: build
@@ -116,12 +116,12 @@ jobs:
         workload_identity_provider: "projects/124126393452/locations/global/workloadIdentityPools/github-pool/providers/github-provider"
         service_account: "github-play-publisher@mobile-application-deployment.iam.gserviceaccount.com"
 
-    
     - name: Upload to Google Play Store
       uses: r0adkll/upload-google-play@v1
       with:
         serviceAccountJsonPlainText: ${{ steps.auth.outputs.credentials_json }}
         packageName: com.taskplannerdanilla.app
+        # ✅ USE WILDCARD
         releaseFiles: ./aab/*.aab
         track: internal
         status: completed
