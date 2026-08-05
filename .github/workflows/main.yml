@@ -56,7 +56,7 @@ jobs:
         path: MauiNaluSample-main/src/Nalu.Maui.TaskFlow/bin/Release/net10.0-android/*.aab
 
   # ============================================================
-  # JOB 2: DEPLOY TO FIREBASE (Optional - keep if you want)
+  # JOB 2: DEPLOY TO FIREBASE (Fixed file name)
   # ============================================================
   deploy-firebase:
     needs: build
@@ -70,6 +70,9 @@ jobs:
         name: signed-aab
         path: ./aab
 
+    - name: List downloaded files
+      run: ls -la ./aab
+
     - name: Decode Firebase Service Account
       run: |
         echo "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}" > firebase.json.b64
@@ -81,17 +84,17 @@ jobs:
         appId: ${{ secrets.FIREBASE_APP_ID }}
         serviceCredentialsFile: firebase.json
         groups: testers
-        file: ./aab/*.aab
+        # ✅ FIXED: Use the correct package name
+        file: ./aab/com.taskplannerdanilla.app-Signed.aab
 
   # ============================================================
-  # JOB 3: DEPLOY TO GOOGLE PLAY STORE (NEW!)
+  # JOB 3: DEPLOY TO GOOGLE PLAY STORE (Fixed action)
   # ============================================================
   deploy-playstore:
     needs: build
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
     
-    # ⚠️ REQUIRED for OIDC authentication
     permissions:
       id-token: write
       contents: read
@@ -103,6 +106,9 @@ jobs:
         name: signed-aab
         path: ./aab
 
+    - name: List downloaded files
+      run: ls -la ./aab
+
     - name: Authenticate to Google Cloud via OIDC
       id: auth
       uses: google-github-actions/auth@v2
@@ -110,8 +116,9 @@ jobs:
         workload_identity_provider: "projects/124126393452/locations/global/workloadIdentityPools/github-pool/providers/github-provider"
         service_account: "github-play-publisher@mobile-application-deployment.iam.gserviceaccount.com"
 
+    
     - name: Upload to Google Play Store
-      uses: grofers/upload-google-play@v1
+      uses: r0adkll/upload-google-play@v1
       with:
         serviceAccountJsonPlainText: ${{ steps.auth.outputs.credentials_json }}
         packageName: com.taskplannerdanilla.app
