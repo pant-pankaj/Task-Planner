@@ -1,4 +1,4 @@
-name: .NET MAUI Android Build & Deploy to Firebase
+name: .NET MAUI Android Build & Deploy
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
 
 jobs:
   # ============================================================
-  # JOB 1: BUILD (Runs on Windows)
+  # JOB 1: BUILD AAB (Runs on Windows)
   # ============================================================
   build:
     runs-on: windows-latest
@@ -37,7 +37,7 @@ jobs:
         certutil -decode keystore.b64 keystore.keystore
       shell: powershell
 
-    - name: Build & Publish Signed APK
+    - name: Build & Publish Signed AAB
       run: |
         dotnet publish Nalu.Maui.TaskFlow.csproj `
           -f net10.0-android `
@@ -49,78 +49,26 @@ jobs:
           -p:AndroidSigningKeyPass=${{ secrets.KEY_PASSWORD }}
       shell: powershell
 
-    # ============================================================
-    # CORRECTED: Manually zipalign the SIGNED APK
-    # ============================================================
-    - name: Manually zipalign APK
-      run: |
-        # Find zipalign.exe in Android SDK
-        $ANDROID_HOME = $env:ANDROID_HOME
-        if (-not $ANDROID_HOME) {
-          $ANDROID_HOME = "C:\Users\runneradmin\AppData\Local\Android\Sdk"
-        }
-        
-        $ZIPALIGN = Get-ChildItem -Path "$ANDROID_HOME\build-tools" -Filter "zipalign.exe" -Recurse | Select-Object -First 1 -ExpandProperty FullName
-        
-        if (-not $ZIPALIGN) {
-          Write-Host "ERROR: zipalign.exe not found!"
-          exit 1
-        }
-        
-        Write-Host "Found zipalign at: $ZIPALIGN"
-        
-        # Define APK paths
-        $APK_DIR = "bin\Release\net10.0-android"
-        
-        # ✅ CORRECT: Use the SIGNED APK as input
-        $INPUT_APK = "$APK_DIR\com.taskplannerdanilla.app-Signed.apk"
-        $OUTPUT_APK = "$APK_DIR\com.taskplannerdanilla.app-aligned.apk"
-        $FINAL_APK = "$APK_DIR\com.taskplannerdanilla.app-Signed.apk"
-        
-        # Check if input APK exists
-        if (-not (Test-Path $INPUT_APK)) {
-          Write-Host "ERROR: Input APK not found at $INPUT_APK"
-          exit 1
-        }
-        
-        # Run zipalign on the SIGNED APK
-        Write-Host "Running zipalign on signed APK..."
-        & $ZIPALIGN -v -p 4 $INPUT_APK $OUTPUT_APK
-        
-        if ($LASTEXITCODE -ne 0) {
-          Write-Host "ERROR: zipalign failed with exit code $LASTEXITCODE"
-          exit 1
-        }
-        
-        # Replace the old APK with the aligned one
-        Move-Item -Force $OUTPUT_APK $FINAL_APK
-        
-        Write-Host "Successfully aligned signed APK: $FINAL_APK"
-      shell: powershell
-
-    - name: Upload APK as Artifact (for the deploy job)
+    - name: Upload AAB as Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: signed-apk
-        path: MauiNaluSample-main/src/Nalu.Maui.TaskFlow/bin/Release/net10.0-android/*.apk
+        name: signed-aab
+        path: MauiNaluSample-main/src/Nalu.Maui.TaskFlow/bin/Release/net10.0-android/*.aab
 
   # ============================================================
-  # JOB 2: DEPLOY TO FIREBASE (Runs on Linux)
+  # JOB 2: DEPLOY TO FIREBASE (Optional - keep if you want)
   # ============================================================
-  deploy:
+  deploy-firebase:
     needs: build
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
     
     steps:
-    - name: Download APK from build job
+    - name: Download AAB from build job
       uses: actions/download-artifact@v4
       with:
-        name: signed-apk
-        path: ./apk
-
-    - name: List downloaded files (for debugging)
-      run: ls -la ./apk
+        name: signed-aab
+        path: ./aab
 
     - name: Decode Firebase Service Account
       run: |
@@ -133,4 +81,40 @@ jobs:
         appId: ${{ secrets.FIREBASE_APP_ID }}
         serviceCredentialsFile: firebase.json
         groups: testers
-        file: ./apk/com.taskplannerdanilla.app-Signed.apk
+        file: ./aab/*.aab
+
+  # ============================================================
+  # JOB 3: DEPLOY TO GOOGLE PLAY STORE (NEW!)
+  # ============================================================
+  deploy-playstore:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    # ⚠️ REQUIRED for OIDC authentication
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+    - name: Download AAB from build job
+      uses: actions/download-artifact@v4
+      with:
+        name: signed-aab
+        path: ./aab
+
+    - name: Authenticate to Google Cloud via OIDC
+      id: auth
+      uses: google-github-actions/auth@v2
+      with:
+        workload_identity_provider: "projects/124126393452/locations/global/workloadIdentityPools/github-pool/providers/github-provider"
+        service_account: "github-play-publisher@mobile-application-deployment.iam.gserviceaccount.com"
+
+    - name: Upload to Google Play Store
+      uses: grofers/upload-google-play@v1
+      with:
+        serviceAccountJsonPlainText: ${{ steps.auth.outputs.credentials_json }}
+        packageName: com.taskplannerdanilla.app
+        releaseFiles: ./aab/*.aab
+        track: internal
+        status: completed
