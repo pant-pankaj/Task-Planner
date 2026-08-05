@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Nalu.Maui.TaskFlow")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+cfc4ad6c8fc6deafb15220f3e24aafbb590e9494")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+597da44c652e9255132cd0758f82eae359882bea")]
 [assembly: System.Reflection.AssemblyProductAttribute("Nalu.Maui.TaskFlow")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Nalu.Maui.TaskFlow")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
