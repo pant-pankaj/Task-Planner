@@ -1,4 +1,4 @@
-name: .NET MAUI Android Build & Sign
+name: .NET MAUI Android Build & Deploy
 
 on:
   push:
@@ -7,7 +7,10 @@ on:
     branches: [ main ]
 
 jobs:
-  build-android:
+  # ============================================================
+  # JOB 1: BUILD AAB (Runs on Windows)
+  # ============================================================
+  build:
     runs-on: windows-latest
     defaults:
       run:
@@ -34,7 +37,7 @@ jobs:
         certutil -decode keystore.b64 keystore.keystore
       shell: powershell
 
-    - name: Build & Publish Signed APK
+    - name: Build & Publish Signed AAB
       run: |
         dotnet publish Nalu.Maui.TaskFlow.csproj `
           -f net10.0-android `
@@ -46,8 +49,79 @@ jobs:
           -p:AndroidSigningKeyPass=${{ secrets.KEY_PASSWORD }}
       shell: powershell
 
-    - name: Upload APK Artifact
+    - name: Upload AAB as Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: Signed-APK
-        path: MauiNaluSample-main/src/Nalu.Maui.TaskFlow/bin/Release/net10.0-android/*.apk
+        name: signed-aab
+        path: MauiNaluSample-main/src/Nalu.Maui.TaskFlow/bin/Release/net10.0-android/*.aab
+
+  # ============================================================
+  # JOB 2: DEPLOY TO FIREBASE (Fixed file name)
+  # ============================================================
+  deploy-firebase:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - name: Download AAB from build job
+      uses: actions/download-artifact@v4
+      with:
+        name: signed-aab
+        path: ./aab
+
+    - name: List downloaded files
+      run: ls -la ./aab
+
+    - name: Decode Firebase Service Account
+      run: |
+        echo "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}" > firebase.json.b64
+        base64 -d firebase.json.b64 > firebase.json
+
+    - name: Upload to Firebase App Distribution
+      uses: wzieba/Firebase-Distribution-Github-Action@v1
+      with:
+        appId: ${{ secrets.FIREBASE_APP_ID }}
+        serviceCredentialsFile: firebase.json
+        groups: testers
+        # ✅ FIXED: Use the correct package name
+        file: ./aab/com.taskplannerdanilla.app-Signed.aab
+
+  # ============================================================
+  # JOB 3: DEPLOY TO GOOGLE PLAY STORE (Fixed action)
+  # ============================================================
+  deploy-playstore:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+    - name: Download AAB from build job
+      uses: actions/download-artifact@v4
+      with:
+        name: signed-aab
+        path: ./aab
+
+    - name: List downloaded files
+      run: ls -la ./aab
+
+    - name: Authenticate to Google Cloud via OIDC
+      id: auth
+      uses: google-github-actions/auth@v2
+      with:
+        workload_identity_provider: "projects/124126393452/locations/global/workloadIdentityPools/github-pool/providers/github-provider"
+        service_account: "github-play-publisher@mobile-application-deployment.iam.gserviceaccount.com"
+
+    
+    - name: Upload to Google Play Store
+      uses: r0adkll/upload-google-play@v1
+      with:
+        serviceAccountJsonPlainText: ${{ steps.auth.outputs.credentials_json }}
+        packageName: com.taskplannerdanilla.app
+        releaseFiles: ./aab/*.aab
+        track: internal
+        status: completed
