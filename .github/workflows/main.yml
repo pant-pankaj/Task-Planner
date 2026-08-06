@@ -1,4 +1,4 @@
-name: Build & Deploy Android
+name: .NET MAUI Android Build & Deploy
 
 on:
   push:
@@ -11,20 +11,19 @@ permissions:
   contents: read
   id-token: write
 
-env:
-  PROJECT_PATH: MauiNaluSample-main/src/Nalu.Maui.TaskFlow/Nalu.Maui.TaskFlow.csproj
-  PACKAGE_NAME: com.taskplannerdanilla.app
-  DOTNET_VERSION: 10.0.x
-
 jobs:
 
-###############################################################################
+################################################################################
 # BUILD
-###############################################################################
+################################################################################
 
   build:
 
     runs-on: windows-latest
+
+    defaults:
+      run:
+        working-directory: MauiNaluSample-main/src/Nalu.Maui.TaskFlow
 
     steps:
 
@@ -34,37 +33,38 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: ${{ env.DOTNET_VERSION }}
+        dotnet-version: '10.0.x'
 
     - name: Install MAUI
-      run: |
-        dotnet workload install maui-android
+      run: dotnet workload install maui-android
 
     - name: Restore
-      run: |
-        dotnet restore ${{ env.PROJECT_PATH }}
+      run: dotnet restore
 
     ###########################################################################
-    # Decode Android Keystore
+    # Decode Keystore (same method you already had working)
     ###########################################################################
 
     - name: Decode Keystore
       shell: powershell
       run: |
-        [System.IO.File]::WriteAllBytes(
-          "keystore.keystore",
-          [System.Convert]::FromBase64String("${{ secrets.KEYSTORE_FILE }}")
-        )
+        echo "${{ secrets.KEYSTORE_FILE }}" > keystore.b64
+        certutil -decode keystore.b64 keystore.keystore
+
+        Write-Host "Current folder:"
+        Get-Location
+
+        Write-Host "Keystore:"
+        Get-ChildItem keystore.keystore
 
     ###########################################################################
-    # Build Signed AAB
+    # Publish Signed AAB
     ###########################################################################
 
     - name: Publish Signed AAB
       shell: powershell
       run: |
-        dotnet publish `
-          "${{ env.PROJECT_PATH }}" `
+        dotnet publish Nalu.Maui.TaskFlow.csproj `
           -c Release `
           -f net10.0-android `
           -p:AndroidPackageFormat=aab `
@@ -78,18 +78,22 @@ jobs:
     # Find Generated AAB
     ###########################################################################
 
-    - name: Locate AAB
-      id: locate
+    - name: Find AAB
+      id: findaab
       shell: powershell
       run: |
 
-        $aab = Get-ChildItem `
-          -Recurse `
-          -Filter *.aab |
-          Select-Object -First 1
+        Write-Host "Searching for AAB..."
 
-        if ($null -eq $aab) {
-            Write-Host "No AAB found."
+        $aab = Get-ChildItem `
+            -Recurse `
+            -Filter *.aab |
+            Select-Object -First 1
+
+        if ($null -eq $aab)
+        {
+            Write-Host "No AAB found!"
+            Get-ChildItem bin -Recurse
             exit 1
         }
 
@@ -102,15 +106,15 @@ jobs:
     # Upload Artifact
     ###########################################################################
 
-    - name: Upload AAB
+    - name: Upload Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: android-aab
+        name: signed-aab
         path: ${{ env.AAB_PATH }}
 
-###############################################################################
+################################################################################
 # FIREBASE
-###############################################################################
+################################################################################
 
   firebase:
 
@@ -122,18 +126,22 @@ jobs:
 
     steps:
 
-    - uses: actions/download-artifact@v4
+    - name: Download Artifact
+      uses: actions/download-artifact@v4
       with:
-        name: android-aab
+        name: signed-aab
         path: artifact
+
+    - name: Show Files
+      run: |
+        pwd
+        find artifact -name "*.aab"
 
     - name: Find AAB
       run: |
         echo "AAB=$(find artifact -name '*.aab' | head -1)" >> $GITHUB_ENV
-        echo "Found:"
-        find artifact -name "*.aab"
 
-    - name: Decode Firebase Service Account
+    - name: Decode Firebase JSON
       run: |
         echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' > firebase.b64
         base64 -d firebase.b64 > firebase.json
@@ -146,9 +154,9 @@ jobs:
         groups: testers
         file: ${{ env.AAB }}
 
-###############################################################################
+################################################################################
 # GOOGLE PLAY
-###############################################################################
+################################################################################
 
   playstore:
 
@@ -164,19 +172,23 @@ jobs:
 
     steps:
 
-    - uses: actions/download-artifact@v4
+    - name: Download Artifact
+      uses: actions/download-artifact@v4
       with:
-        name: android-aab
+        name: signed-aab
         path: artifact
+
+    - name: Show Files
+      run: |
+        pwd
+        find artifact -name "*.aab"
 
     - name: Find AAB
       run: |
         echo "AAB=$(find artifact -name '*.aab' | head -1)" >> $GITHUB_ENV
-        echo "Found:"
-        find artifact -name "*.aab"
 
     ###########################################################################
-    # Authenticate using Workload Identity Federation
+    # Authenticate with Google Cloud
     ###########################################################################
 
     - id: auth
@@ -186,14 +198,14 @@ jobs:
         service_account: github-play-publisher@mobile-application-deployment.iam.gserviceaccount.com
 
     ###########################################################################
-    # Upload Play Store
+    # Upload to Google Play
     ###########################################################################
 
     - name: Upload Play Store
       uses: r0adkll/upload-google-play@v1
       with:
         serviceAccountJson: ${{ steps.auth.outputs.credentials_file_path }}
-        packageName: ${{ env.PACKAGE_NAME }}
+        packageName: com.taskplannerdanilla.app
         releaseFiles: ${{ env.AAB }}
         tracks: internal
         status: completed
