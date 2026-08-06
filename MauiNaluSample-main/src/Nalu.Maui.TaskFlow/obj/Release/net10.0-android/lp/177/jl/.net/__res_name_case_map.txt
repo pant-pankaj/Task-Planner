@@ -1,2 +1,0 @@
-values/ids.xml;values/ids.xml
-values/ids.xml;values/ids.xml
