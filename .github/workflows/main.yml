@@ -1,128 +1,199 @@
-name: .NET MAUI Android Build & Deploy
+name: Build & Deploy Android
 
 on:
   push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  PROJECT_PATH: MauiNaluSample-main/src/Nalu.Maui.TaskFlow/Nalu.Maui.TaskFlow.csproj
+  PACKAGE_NAME: com.taskplannerdanilla.app
+  DOTNET_VERSION: 10.0.x
 
 jobs:
-  # ============================================================
-  # JOB 1: BUILD AAB (Runs on Windows)
-  # ============================================================
+
+###############################################################################
+# BUILD
+###############################################################################
+
   build:
+
     runs-on: windows-latest
-    defaults:
-      run:
-        working-directory: MauiNaluSample-main/src/Nalu.Maui.TaskFlow
-    
+
     steps:
-    - name: Checkout Code
+
+    - name: Checkout
       uses: actions/checkout@v4
 
-    - name: Setup .NET SDK
+    - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: '10.0'
+        dotnet-version: ${{ env.DOTNET_VERSION }}
 
-    - name: Install MAUI Workloads
-      run: dotnet workload install maui-android
-
-    - name: Restore Dependencies
-      run: dotnet restore
-
-    - name: Decode Keystore from Secret
+    - name: Install MAUI
       run: |
-        echo "${{ secrets.KEYSTORE_FILE }}" > keystore.b64
-        certutil -decode keystore.b64 keystore.keystore
+        dotnet workload install maui-android
+
+    - name: Restore
+      run: |
+        dotnet restore ${{ env.PROJECT_PATH }}
+
+    ###########################################################################
+    # Decode Android Keystore
+    ###########################################################################
+
+    - name: Decode Keystore
       shell: powershell
-
-    - name: Build & Publish Signed AAB
       run: |
-        dotnet publish Nalu.Maui.TaskFlow.csproj `
-          -f net10.0-android `
+        [System.IO.File]::WriteAllBytes(
+          "keystore.keystore",
+          [System.Convert]::FromBase64String("${{ secrets.KEYSTORE_FILE }}")
+        )
+
+    ###########################################################################
+    # Build Signed AAB
+    ###########################################################################
+
+    - name: Publish Signed AAB
+      shell: powershell
+      run: |
+        dotnet publish `
+          "${{ env.PROJECT_PATH }}" `
           -c Release `
+          -f net10.0-android `
+          -p:AndroidPackageFormat=aab `
           -p:AndroidKeyStore=true `
-          -p:AndroidSigningKeyStore=./keystore.keystore `
-          -p:AndroidSigningStorePass=${{ secrets.KEYSTORE_PASSWORD }} `
-          -p:AndroidSigningKeyAlias=${{ secrets.KEY_ALIAS }} `
-          -p:AndroidSigningKeyPass=${{ secrets.KEY_PASSWORD }}
-      shell: powershell
+          -p:AndroidSigningKeyStore=keystore.keystore `
+          -p:AndroidSigningStorePass="${{ secrets.KEYSTORE_PASSWORD }}" `
+          -p:AndroidSigningKeyAlias="${{ secrets.KEY_ALIAS }}" `
+          -p:AndroidSigningKeyPass="${{ secrets.KEY_PASSWORD }}"
 
-    - name: Upload AAB as Artifact
+    ###########################################################################
+    # Find Generated AAB
+    ###########################################################################
+
+    - name: Locate AAB
+      id: locate
+      shell: powershell
+      run: |
+
+        $aab = Get-ChildItem `
+          -Recurse `
+          -Filter *.aab |
+          Select-Object -First 1
+
+        if ($null -eq $aab) {
+            Write-Host "No AAB found."
+            exit 1
+        }
+
+        Write-Host "Found:"
+        Write-Host $aab.FullName
+
+        echo "AAB_PATH=$($aab.FullName)" >> $env:GITHUB_ENV
+
+    ###########################################################################
+    # Upload Artifact
+    ###########################################################################
+
+    - name: Upload AAB
       uses: actions/upload-artifact@v4
       with:
-        name: signed-aab
-        path: MauiNaluSample-main/src/Nalu.Maui.TaskFlow/bin/Release/net10.0-android/*.aab
+        name: android-aab
+        path: ${{ env.AAB_PATH }}
 
-  # ============================================================
-  # JOB 2: DEPLOY TO FIREBASE
-  # ============================================================
-  deploy-firebase:
+###############################################################################
+# FIREBASE
+###############################################################################
+
+  firebase:
+
     needs: build
-    runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
-    
-    steps:
-    - name: Download AAB from build job
-      uses: actions/download-artifact@v4
-      with:
-        name: signed-aab
-        path: ./aab
 
-    - name: List downloaded files
-      run: ls -la ./aab
+    runs-on: ubuntu-latest
+
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+
+    - uses: actions/download-artifact@v4
+      with:
+        name: android-aab
+        path: artifact
+
+    - name: Find AAB
+      run: |
+        echo "AAB=$(find artifact -name '*.aab' | head -1)" >> $GITHUB_ENV
+        echo "Found:"
+        find artifact -name "*.aab"
 
     - name: Decode Firebase Service Account
       run: |
-        echo "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}" > firebase.json.b64
-        base64 -d firebase.json.b64 > firebase.json
+        echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' > firebase.b64
+        base64 -d firebase.b64 > firebase.json
 
-    - name: Upload to Firebase App Distribution
+    - name: Upload Firebase
       uses: wzieba/Firebase-Distribution-Github-Action@v1
       with:
         appId: ${{ secrets.FIREBASE_APP_ID }}
         serviceCredentialsFile: firebase.json
         groups: testers
-        # ✅ USE WILDCARD
-        file: ./aab/*.aab
+        file: ${{ env.AAB }}
 
- # ============================================================
-  # JOB 3: DEPLOY TO GOOGLE PLAY STORE
-  # ============================================================
-  deploy-playstore:
+###############################################################################
+# GOOGLE PLAY
+###############################################################################
+
+  playstore:
+
     needs: build
+
     runs-on: ubuntu-latest
+
     if: github.ref == 'refs/heads/main'
-    
+
     permissions:
-      id-token: write   # 🟢 Required for OIDC identity federation
+      id-token: write
       contents: read
 
     steps:
-    - name: Download AAB from build job
-      uses: actions/download-artifact@v4
+
+    - uses: actions/download-artifact@v4
       with:
-        name: signed-aab
-        path: ./aab
+        name: android-aab
+        path: artifact
 
-    - name: List downloaded files
-      run: ls -la ./aab
+    - name: Find AAB
+      run: |
+        echo "AAB=$(find artifact -name '*.aab' | head -1)" >> $GITHUB_ENV
+        echo "Found:"
+        find artifact -name "*.aab"
 
-    - name: Authenticate to Google Cloud via OIDC
-      id: auth
+    ###########################################################################
+    # Authenticate using Workload Identity Federation
+    ###########################################################################
+
+    - id: auth
       uses: google-github-actions/auth@v2
       with:
-        workload_identity_provider: "projects/124126393452/locations/global/workloadIdentityPools/github-pool/providers/github-provider"
-        service_account: "github-play-publisher@://gserviceaccount.com"
+        workload_identity_provider: projects/124126393452/locations/global/workloadIdentityPools/github-pool/providers/github-provider
+        service_account: github-play-publisher@mobile-application-deployment.iam.gserviceaccount.com
 
-    - name: Upload to Google Play Store
+    ###########################################################################
+    # Upload Play Store
+    ###########################################################################
+
+    - name: Upload Play Store
       uses: r0adkll/upload-google-play@v1
       with:
-        # 🟢 CHANGED: Point to the file path instead of raw JSON text
         serviceAccountJson: ${{ steps.auth.outputs.credentials_file_path }}
-        packageName: com.taskplannerdanilla.app
-        releaseFiles: ./aab/*.aab
-        track: internal
+        packageName: ${{ env.PACKAGE_NAME }}
+        releaseFiles: ${{ env.AAB }}
+        tracks: internal
         status: completed
-        debug: true
