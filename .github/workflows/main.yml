@@ -42,7 +42,7 @@ jobs:
       run: dotnet restore
 
     ###########################################################################
-    # Decode Keystore (same method you already had working)
+    # Decode Keystore
     ###########################################################################
 
     - name: Decode Keystore
@@ -155,7 +155,7 @@ jobs:
         file: ${{ env.AAB }}
 
 ################################################################################
-# GOOGLE PLAY
+# GOOGLE PLAY (Corrected)
 ################################################################################
 
   playstore:
@@ -188,7 +188,7 @@ jobs:
         echo "AAB=$(find artifact -name '*.aab' | head -1)" >> $GITHUB_ENV
 
     ###########################################################################
-    # Authenticate with Google Cloud
+    # Authenticate with Google Cloud via OIDC
     ###########################################################################
 
     - id: auth
@@ -198,14 +198,14 @@ jobs:
         service_account: github-play-publisher@mobile-application-deployment.iam.gserviceaccount.com
 
     ###########################################################################
-    # Upload to Google Play
+    # Upload to Google Play (Using Official Action)
     ###########################################################################
 
-    - name: Upload Play Store
-      uses: r0adkll/upload-google-play@v1
+    - name: Upload to Google Play
+      uses: google-github-actions/upload-android-app@v1
       with:
-        serviceAccountJson: ${{ steps.auth.outputs.credentials_file_path }}
         packageName: com.taskplannerdanilla.app
         releaseFiles: ${{ env.AAB }}
-        tracks: internal
+        track: internal
         status: completed
+        auth: ${{ steps.auth.outputs.auth }}
