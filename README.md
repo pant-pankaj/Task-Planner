@@ -15,33 +15,26 @@ The application project is currently located at `MauiNaluSample-main/src/Nalu.Ma
 
 ## Supported targets
 
-The project file currently declares these targets:
-
-- Android
-- iOS
-- Mac Catalyst
-- Windows (Windows 10 SDK 10.0.19041.0 or later)
-
-Actual build availability depends on the operating system and the corresponding .NET MAUI workloads.
+The project file declares Android, iOS, Mac Catalyst, and Windows targets. Actual build availability depends on the operating system and the corresponding .NET MAUI workloads.
 
 ## Repository layout
 
 ```text
 .
-├── .github/
-│   └── workflows/             # GitHub Actions build and distribution workflow
+├── .github/workflows/          # Android build and optional distribution
 ├── MauiNaluSample-main/
 │   ├── MauiNaluSample.slnx
-│   └── src/
-│       └── Nalu.Maui.TaskFlow/
-│           ├── Nalu.Maui.TaskFlow.csproj
-│           ├── App.xaml
-│           ├── AppShell.xaml
-│           ├── Models/
-│           ├── Pages/
-│           ├── PageModels/
-│           ├── Services/
-│           └── Resources/
+│   └── src/Nalu.Maui.TaskFlow/
+│       ├── Nalu.Maui.TaskFlow.csproj
+│       ├── App.xaml
+│       ├── AppShell.xaml
+│       ├── Models/
+│       ├── Pages/
+│       ├── PageModels/
+│       ├── Services/
+│       └── Resources/
+├── CONTRIBUTING.md
+├── LICENSE
 └── README.md
 ```
 
@@ -51,9 +44,9 @@ Actual build availability depends on the operating system and the corresponding 
 
 1. Install the .NET 10 SDK.
 2. Install the .NET MAUI workload for the platform you want to build.
-3. For Android, install the Android SDK and required build tools (Visual Studio with the .NET MAUI workload is one supported setup).
+3. For Android, install the Android SDK and required build tools.
 
-### Restore and build for Android
+### Build for Android
 
 Run these commands from the project directory:
 
@@ -64,15 +57,24 @@ dotnet restore
 dotnet build Nalu.Maui.TaskFlow.csproj -f net10.0-android
 ```
 
-For other platforms, install the matching MAUI workload and build using the corresponding target framework declared in the project file.
+Creating a signed release requires your own Android signing keystore and credentials. Never commit keystores, passwords, service-account JSON files, access tokens, or other secrets.
 
-> **Signing note:** Creating a signed release requires your own Android signing keystore and credentials. Never commit keystores, passwords, service-account JSON files, access tokens, or other secrets to this repository. Configure deployment credentials as encrypted GitHub Actions secrets.
+## Continuous integration
 
-## Continuous integration and distribution
+The GitHub Actions workflow at `.github/workflows/main.yml` builds a signed Android App Bundle when code is pushed to `main`, when a `v*` version tag is pushed, or when the workflow is manually started.
 
-The repository includes a GitHub Actions workflow at `.github/workflows/main.yml`. It is configured to build the Android app and contains distribution steps for Firebase App Distribution and Google Play.
+The workflow requires these encrypted repository Actions secrets:
 
-Those distribution steps require correctly configured credentials and external service configuration. Forks and contributors should not expect the deployment workflow to work without the repository owner's secrets and permissions. Review the workflow before enabling or changing release automation.
+- `KEYSTORE_FILE`: Base64-encoded Android keystore.
+- `KEYSTORE_PASSWORD`: Keystore password.
+- `KEY_ALIAS`: Signing key alias.
+- `KEY_PASSWORD`: Signing key password.
+
+A successful build uploads an artifact named `signed-aab` for 30 days. A version tag such as `v1.0.0` also runs the same build, making it possible to validate a release candidate before publishing it.
+
+Firebase App Distribution is separately gated and will run only on a manual workflow dispatch from `main` when the repository Actions variable `ENABLE_FIREBASE_DISTRIBUTION` is set to `true`. It additionally requires `FIREBASE_SERVICE_ACCOUNT` and `FIREBASE_APP_ID` secrets. Normal pushes and tags do not distribute builds to external services.
+
+Google Play publishing is not currently configured in this workflow. Do not assume a successful CI build has been uploaded to Google Play.
 
 ## Contributing
 
