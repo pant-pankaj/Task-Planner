@@ -6,11 +6,21 @@ on:
       - main
     tags:
       - 'v*'
+    paths-ignore:
+      - 'README.md'
+      - 'CONTRIBUTING.md'
+      - 'LICENSE'
+      - 'SECURITY.md'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/pull_request_template.md'
   workflow_dispatch:
+
+concurrency:
+  group: task-planner-android-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
   build:
@@ -29,25 +39,36 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Install MAUI Android workload
-        run: dotnet workload install maui-android
+        run: dotnet workload install maui-android --skip-manifest-update
 
       - name: Restore
         run: dotnet restore
 
       - name: Decode Android signing keystore
         shell: powershell
+        env:
+          KEYSTORE_FILE: ${{ secrets.KEYSTORE_FILE }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if ([string]::IsNullOrWhiteSpace("${{ secrets.KEYSTORE_FILE }}")) {
-            throw "KEYSTORE_FILE secret is not configured."
+          foreach ($name in @("KEYSTORE_FILE", "KEYSTORE_PASSWORD", "KEY_ALIAS", "KEY_PASSWORD")) {
+            if ([string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($name))) {
+              throw "$name secret is not configured."
+            }
           }
-          "${{ secrets.KEYSTORE_FILE }}" | Set-Content -NoNewline keystore.b64
-          certutil -decode keystore.b64 keystore.keystore
-          if (-not (Test-Path keystore.keystore)) {
-            throw "Android signing keystore was not created."
+          $bytes = [Convert]::FromBase64String($env:KEYSTORE_FILE)
+          [IO.File]::WriteAllBytes("keystore.keystore", $bytes)
+          if ((Get-Item keystore.keystore).Length -eq 0) {
+            throw "Android signing keystore is empty."
           }
 
       - name: Publish signed Android App Bundle
         shell: powershell
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           dotnet publish Nalu.Maui.TaskFlow.csproj `
             -c Release `
@@ -55,9 +76,9 @@ jobs:
             -p:AndroidPackageFormat=aab `
             -p:AndroidKeyStore=true `
             -p:AndroidSigningKeyStore=keystore.keystore `
-            -p:AndroidSigningStorePass="${{ secrets.KEYSTORE_PASSWORD }}" `
-            -p:AndroidSigningKeyAlias="${{ secrets.KEY_ALIAS }}" `
-            -p:AndroidSigningKeyPass="${{ secrets.KEY_PASSWORD }}"
+            -p:AndroidSigningStorePass="$env:KEYSTORE_PASSWORD" `
+            -p:AndroidSigningKeyAlias="$env:KEY_ALIAS" `
+            -p:AndroidSigningKeyPass="$env:KEY_PASSWORD"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Find generated AAB
