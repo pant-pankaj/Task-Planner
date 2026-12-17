@@ -38,8 +38,22 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
+      - name: Pin .NET 10 SDK for MAUI workload resolution
+        shell: powershell
+        run: |
+          @'
+          {
+            "sdk": {
+              "version": "10.0.405",
+              "rollForward": "latestFeature"
+            }
+          }
+          '@ | Set-Content -Path global.json -Encoding utf8
+          dotnet --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Install MAUI Android workload
-        run: dotnet workload install maui-android --version 10.0.100 --skip-manifest-update
+        run: dotnet workload install maui-android --skip-manifest-update
 
       - name: Restore
         run: dotnet restore
