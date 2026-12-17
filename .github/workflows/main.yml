@@ -4,7 +4,8 @@ on:
   push:
     branches:
       - main
-
+    tags:
+      - 'v*'
   workflow_dispatch:
 
 permissions:
@@ -12,200 +13,104 @@ permissions:
   id-token: write
 
 jobs:
-
-################################################################################
-# BUILD
-################################################################################
-
   build:
-
     runs-on: windows-latest
-
     defaults:
       run:
         working-directory: MauiNaluSample-main/src/Nalu.Maui.TaskFlow
 
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-    - name: Checkout
-      uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
 
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v4
-      with:
-        dotnet-version: '10.0.x'
+      - name: Install MAUI Android workload
+        run: dotnet workload install maui-android
 
-    - name: Install MAUI
-      run: dotnet workload install maui-android
+      - name: Restore
+        run: dotnet restore
 
-    - name: Restore
-      run: dotnet restore
+      - name: Decode Android signing keystore
+        shell: powershell
+        run: |
+          if ([string]::IsNullOrWhiteSpace("${{ secrets.KEYSTORE_FILE }}")) {
+            throw "KEYSTORE_FILE secret is not configured."
+          }
+          "${{ secrets.KEYSTORE_FILE }}" | Set-Content -NoNewline keystore.b64
+          certutil -decode keystore.b64 keystore.keystore
+          if (-not (Test-Path keystore.keystore)) {
+            throw "Android signing keystore was not created."
+          }
 
-    ###########################################################################
-    # Decode Keystore
-    ###########################################################################
+      - name: Publish signed Android App Bundle
+        shell: powershell
+        run: |
+          dotnet publish Nalu.Maui.TaskFlow.csproj `
+            -c Release `
+            -f net10.0-android `
+            -p:AndroidPackageFormat=aab `
+            -p:AndroidKeyStore=true `
+            -p:AndroidSigningKeyStore=keystore.keystore `
+            -p:AndroidSigningStorePass="${{ secrets.KEYSTORE_PASSWORD }}" `
+            -p:AndroidSigningKeyAlias="${{ secrets.KEY_ALIAS }}" `
+            -p:AndroidSigningKeyPass="${{ secrets.KEY_PASSWORD }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-    - name: Decode Keystore
-      shell: powershell
-      run: |
-        echo "${{ secrets.KEYSTORE_FILE }}" > keystore.b64
-        certutil -decode keystore.b64 keystore.keystore
-
-        Write-Host "Current folder:"
-        Get-Location
-
-        Write-Host "Keystore:"
-        Get-ChildItem keystore.keystore
-
-    ###########################################################################
-    # Publish Signed AAB
-    ###########################################################################
-
-    - name: Publish Signed AAB
-      shell: powershell
-      run: |
-        dotnet publish Nalu.Maui.TaskFlow.csproj `
-          -c Release `
-          -f net10.0-android `
-          -p:AndroidPackageFormat=aab `
-          -p:AndroidKeyStore=true `
-          -p:AndroidSigningKeyStore=keystore.keystore `
-          -p:AndroidSigningStorePass="${{ secrets.KEYSTORE_PASSWORD }}" `
-          -p:AndroidSigningKeyAlias="${{ secrets.KEY_ALIAS }}" `
-          -p:AndroidSigningKeyPass="${{ secrets.KEY_PASSWORD }}"
-
-    ###########################################################################
-    # Find Generated AAB
-    ###########################################################################
-
-    - name: Find AAB
-      id: findaab
-      shell: powershell
-      run: |
-
-        Write-Host "Searching for AAB..."
-
-        $aab = Get-ChildItem `
-            -Recurse `
-            -Filter *.aab |
-            Select-Object -First 1
-
-        if ($null -eq $aab)
-        {
-            Write-Host "No AAB found!"
+      - name: Find generated AAB
+        id: findaab
+        shell: powershell
+        run: |
+          $aab = Get-ChildItem -Recurse -Filter *.aab | Select-Object -First 1
+          if ($null -eq $aab) {
+            Write-Host "No AAB found."
             Get-ChildItem bin -Recurse
             exit 1
-        }
+          }
+          "AAB_PATH=$($aab.FullName)" >> $env:GITHUB_ENV
+          Write-Host "Found signed bundle: $($aab.Name)"
 
-        Write-Host "Found:"
-        Write-Host $aab.FullName
+      - name: Upload signed AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: signed-aab
+          path: ${{ env.AAB_PATH }}
+          if-no-files-found: error
+          retention-days: 30
 
-        echo "AAB_PATH=$($aab.FullName)" >> $env:GITHUB_ENV
-
-    ###########################################################################
-    # Upload Artifact
-    ###########################################################################
-
-    - name: Upload Artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: signed-aab
-        path: ${{ env.AAB_PATH }}
-
-################################################################################
-# FIREBASE
-################################################################################
-
+  # Distribution is deliberately opt-in. Ordinary commits and version tags
+  # must never upload to external tester groups or a store automatically.
   firebase:
-
     needs: build
-
     runs-on: ubuntu-latest
-
-    if: github.ref == 'refs/heads/main'
-
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && vars.ENABLE_FIREBASE_DISTRIBUTION == 'true'
     steps:
+      - name: Download signed AAB
+        uses: actions/download-artifact@v4
+        with:
+          name: signed-aab
+          path: artifact
 
-    - name: Download Artifact
-      uses: actions/download-artifact@v4
-      with:
-        name: signed-aab
-        path: artifact
+      - name: Locate AAB
+        run: echo "AAB=$(find artifact -name '*.aab' | head -1)" >> "$GITHUB_ENV"
 
-    - name: Show Files
-      run: |
-        pwd
-        find artifact -name "*.aab"
+      - name: Decode Firebase service account
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          test -n "$FIREBASE_SERVICE_ACCOUNT"
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" | base64 -d > firebase.json
 
-    - name: Find AAB
-      run: |
-        echo "AAB=$(find artifact -name '*.aab' | head -1)" >> $GITHUB_ENV
+      - name: Upload to Firebase App Distribution
+        uses: wzieba/Firebase-Distribution-Github-Action@v1
+        with:
+          appId: ${{ secrets.FIREBASE_APP_ID }}
+          serviceCredentialsFile: firebase.json
+          groups: testers
+          file: ${{ env.AAB }}
 
-    - name: Decode Firebase JSON
-      run: |
-        echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' > firebase.b64
-        base64 -d firebase.b64 > firebase.json
-
-    - name: Upload Firebase
-      uses: wzieba/Firebase-Distribution-Github-Action@v1
-      with:
-        appId: ${{ secrets.FIREBASE_APP_ID }}
-        serviceCredentialsFile: firebase.json
-        groups: testers
-        file: ${{ env.AAB }}
-
-################################################################################
-# GOOGLE PLAY (Corrected)
-################################################################################
-
-  playstore:
-
-    needs: build
-
-    runs-on: ubuntu-latest
-
-    if: github.ref == 'refs/heads/main'
-
-    permissions:
-      id-token: write
-      contents: read
-
-    steps:
-
-    - name: Download Artifact
-      uses: actions/download-artifact@v4
-      with:
-        name: signed-aab
-        path: artifact
-
-    - name: Show Files
-      run: |
-        pwd
-        find artifact -name "*.aab"
-
-    - name: Find AAB
-      run: |
-        echo "AAB=$(find artifact -name '*.aab' | head -1)" >> $GITHUB_ENV
-
-    ###########################################################################
-    # Authenticate with Google Cloud via OIDC
-    ###########################################################################
-
-    - id: auth
-      uses: google-github-actions/auth@v2
-      with:
-        workload_identity_provider: projects/124126393452/locations/global/workloadIdentityPools/github-pool/providers/github-provider
-        service_account: github-play-publisher@mobile-application-deployment.iam.gserviceaccount.com
-
-    ###########################################################################
-    # Upload to Google Play (Using Official Action)
-    ###########################################################################
-
-    - name: Upload to Google Play
-      uses: google-github-actions/upload-android-app@v1
-      with:
-        packageName: com.taskplannerdanilla.app
-        releaseFiles: ${{ env.AAB }}
-        track: internal
-        status: completed
-        auth: ${{ steps.auth.outputs.auth }}
+  # The former Play upload action reference returned "repository not found".
+  # Keep Play publishing out of CI until a supported action/API is configured.
